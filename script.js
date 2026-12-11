@@ -278,6 +278,72 @@ const ball = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), mat(0xff8f3d)
 ball.position.set(1.6, 0.2, 1.8); ball.castShadow = true; scene.add(ball);
 let ballShooting = false, ballStart = 0, ballFrom = new THREE.Vector3(), score = 0;
 
+// ============ 屋顶 ============
+const roof = new THREE.Mesh(new THREE.BoxGeometry(18, 0.4, 15), mat(0xc2453a));
+roof.position.set(0, 7.2, 0); roof.castShadow = true; scene.add(roof);
+
+// ============ 门（后墙，可推开） ============
+const doorHinge = new THREE.Group();
+const doorPanel = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.2, 0.15), mat(0x8a5a3b));
+doorPanel.position.set(0.6, 1.1, 0); doorPanel.castShadow = true; doorHinge.add(doorPanel);
+const doorKnob = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), mat(0xffd166));
+doorKnob.position.set(1.02, 1.1, 0.1); doorHinge.add(doorKnob);
+doorHinge.position.set(-1.7, 0, -6.85); scene.add(doorHinge);
+let doorOpen = false;
+
+// 圣诞花环（门上）
+const wreath = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.08, 8, 20), mat(0x2f7d3a));
+wreath.position.set(-0.2, 2.4, -6.75); scene.add(wreath);
+for (let i = 0; i < 5; i++) {
+  const a = (i / 5) * Math.PI * 2;
+  const berry = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), mat(0xff6b8a));
+  berry.position.set(-0.2 + Math.cos(a) * 0.3, 2.4 + Math.sin(a) * 0.3, -6.7); scene.add(berry);
+}
+
+// ============ 圣诞树 ============
+function makeChristmasTree() {
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 0.6, 8), mat(0x8a5a3b));
+  trunk.position.y = 0.3; g.add(trunk);
+  const green = mat(0x2f7d3a);
+  const c1 = new THREE.Mesh(new THREE.ConeGeometry(0.9, 1.2, 12), green); c1.position.y = 1.25; g.add(c1);
+  const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.0, 12), green); c2.position.y = 2.05; g.add(c2);
+  const c3 = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.8, 12), green); c3.position.y = 2.75; g.add(c3);
+  const ornColors = [0xff6b8a, 0xffd166, 0x9fd4f0, 0xff9d6e];
+  for (let i = 0; i < 10; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const y = 0.9 + Math.random() * 2.0;
+    const r = 0.1 + Math.random() * 0.28;
+    const orn = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), mat(ornColors[i % 4]));
+    orn.position.set(Math.cos(a) * r, y, Math.sin(a) * r); g.add(orn);
+  }
+  const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.16), mat(0xffd166));
+  star.position.y = 3.35; g.add(star);
+  return g;
+}
+const xmasTree = makeChristmasTree(); xmasTree.position.set(6.5, 0, 0.8); scene.add(xmasTree);
+
+// ============ 玩耍的小孩 ============
+function makeChild() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.5, 10), mat(0x6ec9a8));
+  body.position.y = 0.4; g.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.26, 16, 16), mat(0xffe6c9));
+  head.position.y = 0.9; g.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.27, 16, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), mat(0x3b2a1e));
+  hair.position.y = 0.92; g.add(hair);
+  const eyeMat = mat(0x22242a);
+  const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), eyeMat); e1.position.set(-0.09, 0.95, 0.22); g.add(e1);
+  const e2 = e1.clone(); e2.position.set(0.09, 0.95, 0.22); g.add(e2);
+  const blush = mat(0xffa0a0);
+  const b1 = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), blush); b1.position.set(-0.14, 0.82, 0.2); g.add(b1);
+  const b2 = b1.clone(); b2.position.set(0.14, 0.82, 0.2); g.add(b2);
+  return g;
+}
+const child = makeChild(); child.position.set(5.2, 0, 2.2); scene.add(child);
+const childBall = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 12), mat(0xff6b8a));
+childBall.position.set(5.8, 0.15, 2.6); scene.add(childBall);
+
 // ============ 樱花树（右侧） ============
 function makeSakura() {
   const g = new THREE.Group();
@@ -493,6 +559,10 @@ function pick(e) {
   if (raycaster.intersectObjects([duck], true).length) { if (isNight && !duckRiding) rideDuck(); return; }
   // 投篮
   if (raycaster.intersectObjects([ball], true).length) { shootBall(); return; }
+  // 小孩：说话
+  if (raycaster.intersectObjects([child], true).length) { bubble.textContent = '欢迎参观我的房间～'; return; }
+  // 门：推开 / 关上
+  if (raycaster.intersectObjects([doorPanel, doorKnob], true).length) { doorOpen = !doorOpen; return; }
   const hits = raycaster.intersectObjects(clickables, true);
   if (hits.length) {
     let o = hits[0].object;
@@ -806,6 +876,13 @@ function animate() {
   } else {
     ball.rotation.x += 0.02;
   }
+
+  // 门开合
+  doorHinge.rotation.y += ((doorOpen ? 1.5 : 0) - doorHinge.rotation.y) * 0.08;
+  // 小孩玩耍（跳动）+ 皮球弹跳
+  child.position.y = Math.abs(Math.sin(t * 2.5)) * 0.22;
+  child.rotation.y = Math.sin(t * 0.8) * 0.3;
+  childBall.position.y = 0.15 + Math.abs(Math.sin(t * 3 + 1)) * 0.35;
 
   // 点击聚焦（镜头平滑靠近）
   if (focusObj) {

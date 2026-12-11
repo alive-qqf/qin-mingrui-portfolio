@@ -1,168 +1,479 @@
-// 个人作品集交互脚本 —— 原生 JS，无依赖
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-// ---------- 作品分类数据（图片命名 1.jpg ~ N.jpg，位于 assets/works/<id>/） ----------
+// ============ 作品数据 ============
 const WORKS = [
-  {
-    id: 'poster', num: '01', title: '工作海报设计', en: 'POSTER DESIGN', count: 8,
+  { id: 'poster', num: '01', title: '工作海报设计', en: 'POSTER DESIGN', count: 8,
     desc: '在职期间的海报与宣传物料设计，涵盖品牌视觉、活动主视觉与社交媒体海报。',
-    process: '从需求沟通、创意构思到版式设计、定稿输出，注重信息层级、色彩搭配与视觉节奏。'
-  },
-  {
-    id: 'spoon', num: '02', title: '手工雕刻木勺', en: 'HAND-CARVED SPOON', count: 10,
+    process: '从需求沟通、创意构思到版式设计、定稿输出，注重信息层级、色彩搭配与视觉节奏。' },
+  { id: 'spoon', num: '02', title: '手工雕刻木勺', en: 'HAND-CARVED SPOON', count: 10,
     desc: '木工手作练习，从选料、塑形到打磨成型，感受材料与工具之间的对话。',
-    process: '选料 → 粗坯切割 → 雕刻塑形 → 打磨 → 上油养护。'
-  },
-  {
-    id: 'dye', num: '03', title: '扎染', en: 'INDIGO TIE-DYE', count: 31,
+    process: '选料 → 粗坯切割 → 雕刻塑形 → 打磨 → 上油养护。' },
+  { id: 'dye', num: '03', title: '扎染', en: 'INDIGO TIE-DYE', count: 31,
     desc: '非遗蓝染的当代转译，以植物浸染与手工扎结为核心，让传统工艺融入日常。',
-    process: '染料浓度 1:10、浸染 10 分钟；通过扎结松紧与浸染时长控制靛蓝渗透层次，探索肌理与纹样的可能性。'
-  },
-  {
-    id: 'statue', num: '04', title: '静态石膏像', en: 'PLASTER STUDY', count: 9,
+    process: '染料浓度 1:10、浸染 10 分钟；通过扎结松紧与浸染时长控制靛蓝渗透层次，探索肌理与纹样的可能性。' },
+  { id: 'statue', num: '04', title: '静态石膏像', en: 'PLASTER STUDY', count: 9,
     desc: '石膏像写生与造型基础训练，锻炼对形体、明暗与空间关系的观察与表现。',
-    process: '构图起形 → 铺大关系 → 深入刻画 → 整体调整。'
-  }
+    process: '构图起形 → 铺大关系 → 深入刻画 → 整体调整。' }
 ];
 
-// ---------- 移动端菜单 ----------
-const menuBtn = document.getElementById('menuBtn');
-const nav = document.querySelector('.nav');
-if (menuBtn && nav) {
-  menuBtn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', String(open));
+// ============ 场景 ============
+const container = document.getElementById('island');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbfe6f5);
+scene.fog = new THREE.Fog(0xbfe6f5, 55, 160);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 500);
+camera.position.set(20, 12, 27);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.6, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 11;
+controls.maxDistance = 55;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.6;
+
+// 光照
+const sunLight = new THREE.DirectionalLight(0xfff4d6, 1.8);
+sunLight.position.set(18, 26, 12);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(1024, 1024);
+sunLight.shadow.camera.left = -24; sunLight.shadow.camera.right = 24;
+sunLight.shadow.camera.top = 24; sunLight.shadow.camera.bottom = -24;
+scene.add(sunLight);
+scene.add(new THREE.AmbientLight(0xcfe8ff, 0.85));
+scene.add(new THREE.HemisphereLight(0xbfe3ff, 0x4a7a3a, 0.5));
+
+function mat(color, rough = 0.9) { return new THREE.MeshStandardMaterial({ color, roughness: rough }); }
+
+// ============ 渐变天空 ============
+const sky = new THREE.Mesh(
+  new THREE.SphereGeometry(240, 32, 16),
+  new THREE.ShaderMaterial({
+    uniforms: { top: { value: new THREE.Color(0x3f9ed6) }, mid: { value: new THREE.Color(0x8fd0ea) }, bot: { value: new THREE.Color(0xeaf8fd) } },
+    vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 mid; uniform vec3 bot; varying vec3 vP; void main(){ float h = normalize(vP).y; vec3 c = h > 0.12 ? mix(mid, top, smoothstep(0.12, 0.85, h)) : mix(bot, mid, smoothstep(-0.3, 0.12, h)); gl_FragColor = vec4(c, 1.0); }',
+    side: THREE.BackSide, depthWrite: false
+  })
+);
+scene.add(sky);
+
+// ============ 太阳 ============
+const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(2.6, 24, 24), new THREE.MeshBasicMaterial({ color: 0xfff6cf }));
+sunMesh.position.set(-46, 46, -90);
+scene.add(sunMesh);
+const sunGlow = new THREE.Mesh(new THREE.SphereGeometry(5.2, 24, 24), new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: 0.22 }));
+sunGlow.position.copy(sunMesh.position);
+scene.add(sunGlow);
+
+// ============ 海洋 ============
+const oceanGeo = new THREE.PlaneGeometry(300, 300, 56, 56);
+oceanGeo.rotateX(-Math.PI / 2);
+const ocean = new THREE.Mesh(oceanGeo, new THREE.MeshStandardMaterial({ color: 0x2e9ad0, roughness: 0.32, metalness: 0.05 }));
+ocean.position.y = -0.45;
+scene.add(ocean);
+const oceanVerts = oceanGeo.attributes.position;
+
+// ============ 海岛 ============
+const island = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 7, 3.4, 42), mat(0x79a963));
+island.position.y = 0;
+island.castShadow = island.receiveShadow = true;
+scene.add(island);
+
+const topDisc = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.2, 0.5, 42), mat(0x8fc76a));
+topDisc.position.y = 1.9;
+topDisc.castShadow = topDisc.receiveShadow = true;
+scene.add(topDisc);
+
+const beach = new THREE.Mesh(new THREE.CylinderGeometry(7.4, 8.6, 0.8, 42), mat(0xf0d9a8, 1));
+beach.position.y = -0.5;
+beach.receiveShadow = true;
+scene.add(beach);
+
+// 岸边的白色浪花环
+const foam = new THREE.Mesh(new THREE.TorusGeometry(7.5, 0.28, 10, 48), mat(0xffffff, 0.5));
+foam.rotation.x = Math.PI / 2;
+foam.position.y = -0.15;
+scene.add(foam);
+
+// ============ 樱花树 ============
+function makeSakura() {
+  const g = new THREE.Group();
+  const trunkMat = mat(0x8a5a3b, 0.85);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.42, 2.7, 8), trunkMat);
+  trunk.position.y = 1.35; trunk.castShadow = true; g.add(trunk);
+  const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.18, 1.5, 6), trunkMat);
+  b1.position.set(0.6, 2.4, 0); b1.rotation.z = 0.7; g.add(b1);
+  const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.18, 1.3, 6), trunkMat);
+  b2.position.set(-0.55, 2.3, 0.2); b2.rotation.z = -0.6; b2.rotation.x = 0.2; g.add(b2);
+  const bloomMat = new THREE.MeshStandardMaterial({ color: 0xffb7d5, roughness: 0.6, emissive: 0x33101f, emissiveIntensity: 0.12 });
+  [[0, 3.0, 0, 0.95], [0.65, 2.8, 0.1, 0.62], [-0.65, 2.8, -0.1, 0.62], [0.1, 3.45, 0.2, 0.58], [-0.2, 3.4, -0.2, 0.52], [0.35, 3.3, -0.35, 0.45]].forEach(([x, y, z, s]) => {
+    const b = new THREE.Mesh(new THREE.SphereGeometry(s, 12, 12), bloomMat);
+    b.position.set(x, y, z); b.castShadow = true; g.add(b);
   });
-  nav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    });
-  });
+  return g;
+}
+const sakura = makeSakura();
+sakura.position.set(-1.5, 1.9, -1.6);
+scene.add(sakura);
+
+// ============ 通用树木 ============
+function makeTree() {
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.26, 1.8, 8), mat(0x8a5a3b));
+  trunk.position.y = 0.9; trunk.castShadow = true; g.add(trunk);
+  const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.65, 10, 10), mat(0x4f9e55));
+  canopy.position.y = 1.95; canopy.scale.y = 0.85; canopy.castShadow = true; g.add(canopy);
+  return g;
+}
+const tree1 = makeTree(); tree1.position.set(2.3, 1.9, -0.9); scene.add(tree1);
+const tree2 = makeTree(); tree2.position.set(-2.5, 1.9, 1.1); tree2.scale.setScalar(0.8); scene.add(tree2);
+
+// ============ 棕榈树 ============
+function makePalm() {
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 2.2, 8), mat(0x9a7b4f));
+  trunk.position.y = 1.1; trunk.rotation.z = 0.16; trunk.castShadow = true; g.add(trunk);
+  const leafMat = mat(0x5a9e4a);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.12, 1.4, 4), leafMat);
+    leaf.position.set(Math.cos(a) * 0.35, 2.25, Math.sin(a) * 0.35);
+    leaf.rotation.z = Math.PI / 2 - 0.5;
+    leaf.rotation.y = -a + Math.PI / 2;
+    g.add(leaf);
+  }
+  return g;
+}
+const palm = makePalm(); palm.position.set(2.6, 1.9, 1.4); palm.rotation.y = 0.6; scene.add(palm);
+
+// ============ 小木屋（工作室） ============
+function makeHouse() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.95, 1.1), mat(0xf7e8cf));
+  body.position.y = 0.48; body.castShadow = body.receiveShadow = true; g.add(body);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(1.05, 0.8, 4), mat(0xc2453a));
+  roof.position.y = 1.35; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.55, 0.06), mat(0x8a5a3b));
+  door.position.set(0, 0.28, 0.56); g.add(door);
+  const win = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.05), mat(0xbfe3ff));
+  win.position.set(0.38, 0.6, 0.56); g.add(win);
+  return g;
+}
+const house = makeHouse(); house.position.set(-2.2, 1.9, 1.9); house.rotation.y = -0.5; scene.add(house);
+
+// ============ 路牌 ============
+function makeSign() {
+  const g = new THREE.Group();
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.3, 6), mat(0x8a5a3b));
+  post.position.y = 0.65; g.add(post);
+  const board = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.42, 0.07), mat(0xf7e8cf));
+  board.position.y = 1.35; g.add(board);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.09, 0.02), mat(0xc2453a));
+  bar.position.y = 1.32; bar.position.z = 0.05; g.add(bar);
+  return g;
+}
+const sign = makeSign(); sign.position.set(-0.2, 1.9, 2.0); sign.rotation.y = 3.0; scene.add(sign);
+
+// ============ 花草岩石 ============
+const flowerColors = [0xff8fb5, 0xffd166, 0xffffff, 0xb79cff, 0xffa07a];
+for (let i = 0; i < 18; i++) {
+  const a = Math.random() * Math.PI * 2, r = 0.9 + Math.random() * 2.1;
+  const f = new THREE.Mesh(new THREE.SphereGeometry(0.085, 6, 6), mat(flowerColors[i % flowerColors.length]));
+  f.position.set(Math.cos(a) * r, 2.16, Math.sin(a) * r);
+  scene.add(f);
+}
+for (let i = 0; i < 14; i++) {
+  const a = Math.random() * Math.PI * 2, r = 0.6 + Math.random() * 2.4;
+  const gr = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.3, 5), mat(0x6aad4e));
+  gr.position.set(Math.cos(a) * r, 2.1, Math.sin(a) * r);
+  scene.add(gr);
+}
+function makeRock(x, z, s) {
+  const r = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), mat(0x9aa0a8, 0.95));
+  r.position.set(x, 2.0, z);
+  r.rotation.set(Math.random(), Math.random(), Math.random());
+  r.castShadow = true; scene.add(r);
+}
+makeRock(-2.9, -0.4, 0.32); makeRock(1.2, -2.0, 0.24); makeRock(-1.0, -2.3, 0.2);
+
+// ============ 可点击物品 ============
+function makeBook() {
+  const g = new THREE.Group();
+  const cover = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.16, 0.95), mat(0x2f6fb0)); cover.castShadow = true; g.add(cover);
+  const pages = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.14, 0.85), mat(0xf5f1e6)); pages.position.y = 0.01; g.add(pages);
+  const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.22, 0.08), mat(0xff6b8a)); ribbon.position.set(0.55, 0.16, 0); g.add(ribbon);
+  return g;
+}
+function makePaper() {
+  const g = new THREE.Group();
+  const sheet = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.05, 0.7), mat(0xffffff)); sheet.castShadow = true; g.add(sheet);
+  for (let i = 0; i < 3; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.7 - i * 0.1, 0.02, 0.06), mat(0x9aa7c7)); l.position.set(0, 0.05, -0.18 + i * 0.18); g.add(l); }
+  return g;
+}
+function makePhone() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.62, 1.05, 0.12), mat(0x3b3f4a, 0.4)); body.castShadow = true; g.add(body);
+  const screen = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.82, 0.02), mat(0x8fd0e8, 0.3)); screen.position.z = 0.07; g.add(screen);
+  return g;
+}
+function makeCharacter() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.5, 6, 12), mat(0x5a7fd6)); body.position.y = 0.55; body.castShadow = true; g.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 20), mat(0xffd9b3, 0.7)); head.position.y = 1.15; head.castShadow = true; g.add(head);
+  const eyeMat = mat(0x22242a, 0.5);
+  const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), eyeMat); e1.position.set(-0.12, 1.2, 0.3); g.add(e1);
+  const e2 = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), eyeMat); e2.position.set(0.12, 1.2, 0.3); g.add(e2);
+  return g;
 }
 
-// ---------- 滚动进入动画 ----------
-const reveals = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => observer.observe(el));
-} else {
-  reveals.forEach(el => el.classList.add('in'));
+const labelContainer = document.getElementById('labels');
+const clickables = [];
+function place(obj, x, y, z, label, modal) {
+  obj.position.set(x, y, z);
+  obj.userData = { label, modal };
+  scene.add(obj);
+  const el = document.createElement('div');
+  el.className = 'label'; el.textContent = label;
+  labelContainer.appendChild(el);
+  obj.userData.labelEl = el;
+  clickables.push(obj);
+  return obj;
+}
+const book = place(makeBook(), -1.6, 2.1, 0.7, '📖 作品集', 'modalWorks');
+const character = place(makeCharacter(), 0.6, 1.9, 0.1, '👤 关于我', 'modalAbout');
+const paper = place(makePaper(), 1.7, 2.1, 0.9, '📄 简历', 'modalResume');
+const phone = place(makePhone(), 0.1, 2.2, -1.5, '☎️ 联系', 'modalContact');
+
+// ============ 云朵 ============
+function makeCloud(x, y, z, s) {
+  const g = new THREE.Group();
+  const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.92 });
+  [[0, 0, 0, 1], [0.9, 0.1, 0, 0.7], [-0.9, 0.1, 0, 0.7], [0.4, 0.35, 0, 0.6], [-0.4, 0.35, 0, 0.6]].forEach(([cx, cy, cz, r]) => {
+    const p = new THREE.Mesh(new THREE.SphereGeometry(r * s, 10, 10), m); p.position.set(cx * s, cy * s, cz * s); g.add(p);
+  });
+  g.position.set(x, y, z);
+  scene.add(g);
+  return g;
+}
+const clouds = [
+  makeCloud(-24, 14, -18, 3.4), makeCloud(18, 16, -24, 4), makeCloud(-8, 18, -30, 3),
+  makeCloud(26, 13, 10, 3.2), makeCloud(-30, 17, 8, 3.8), makeCloud(6, 19, -38, 3.5)
+];
+
+// ============ 远处小岛 ============
+function makeFarIsland(x, z, s) {
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.ConeGeometry(3 * s, 2 * s, 16), mat(0x8fb97a));
+  base.position.y = 0; g.add(base);
+  const sand = new THREE.Mesh(new THREE.CylinderGeometry(3.3 * s, 3.3 * s, 0.4 * s, 16), mat(0xf0d9a8));
+  sand.position.y = -0.5 * s; g.add(sand);
+  g.position.set(x, -0.4, z);
+  scene.add(g);
+  return g;
+}
+makeFarIsland(-38, -26, 2.6); makeFarIsland(40, -34, 2.0); makeFarIsland(-46, 20, 1.6);
+
+// ============ 帆船 ============
+function makeBoat() {
+  const g = new THREE.Group();
+  const hull = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.7, 4), mat(0xc2453a));
+  hull.rotation.x = Math.PI / 2; hull.position.y = 0.2; g.add(hull);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 6), mat(0x6b4a2f));
+  mast.position.y = 1.2; g.add(mast);
+  const sail = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.7, 3), mat(0xffffff, 0.6));
+  sail.rotation.x = Math.PI / 2; sail.position.y = 1.4; g.add(sail);
+  return g;
+}
+const boat = makeBoat(); boat.position.set(12, -0.2, 14); scene.add(boat);
+
+// ============ 海鸥 ============
+function makeBird() {
+  const g = new THREE.Group();
+  const m = mat(0xffffff);
+  const l = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.03, 0.2), m); l.rotation.z = 0.5; l.position.x = -0.22; g.add(l);
+  const r = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.03, 0.2), m); r.rotation.z = -0.5; r.position.x = 0.22; g.add(r);
+  return g;
+}
+const birds = [makeBird(), makeBird(), makeBird()];
+birds.forEach((b, i) => { b.position.set(-6 + i * 5, 9 + i * 1.5, -8 - i * 4); scene.add(b); });
+
+// ============ 飘落樱花 ============
+const petalCount = 140;
+const petalGeo = new THREE.BufferGeometry();
+const petalPos = new Float32Array(petalCount * 3);
+for (let i = 0; i < petalCount; i++) {
+  petalPos[i * 3] = (Math.random() - 0.5) * 44;
+  petalPos[i * 3 + 1] = Math.random() * 30;
+  petalPos[i * 3 + 2] = (Math.random() - 0.5) * 44;
+}
+petalGeo.setAttribute('position', new THREE.BufferAttribute(petalPos, 3));
+const petals = new THREE.Points(petalGeo, new THREE.PointsMaterial({ color: 0xffb7d5, size: 0.38, transparent: true, opacity: 0.9 }));
+scene.add(petals);
+
+// ============ 拾取（点击） ============
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+let downX = 0, downY = 0;
+renderer.domElement.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
+renderer.domElement.addEventListener('pointerup', e => {
+  const dx = e.clientX - downX, dy = e.clientY - downY;
+  if (dx * dx + dy * dy < 36) pick(e);
+});
+renderer.domElement.addEventListener('pointermove', e => {
+  pointer.x = (e.clientX / innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(clickables, true);
+  renderer.domElement.style.cursor = hits.length ? 'pointer' : 'grab';
+});
+function pick(e) {
+  pointer.x = (e.clientX / innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(clickables, true);
+  if (hits.length) {
+    let o = hits[0].object;
+    while (o && !o.userData.modal) o = o.parent;
+    if (o && o.userData.modal) openModal(o.userData.modal);
+  }
 }
 
-// ---------- 图片灯箱 ----------
+// ============ 模态框 ============
+function openModal(id) { const m = document.getElementById(id); if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; } }
+function closeModal(m) { m.classList.remove('open'); document.body.style.overflow = ''; }
+document.querySelectorAll('.modal').forEach(m => {
+  m.querySelectorAll('[data-close]').forEach(c => c.addEventListener('click', () => closeModal(m)));
+});
+
+// ============ 作品卡片 + 详情 + 灯箱 ============
+const worksGrid = document.getElementById('worksGrid');
+WORKS.forEach(w => {
+  const card = document.createElement('a');
+  card.className = 'work-cat-card'; card.href = '#';
+  card.innerHTML = '<img src="assets/works/' + w.id + '/1.jpg" alt="' + w.title + '" loading="lazy">' +
+    '<div class="cat-cover"><span class="cat-num">' + w.num + '</span><h3>' + w.title + '</h3><small>' + w.en + ' · ' + w.count + ' 张</small></div>';
+  card.addEventListener('click', e => { e.preventDefault(); openWork(w); });
+  worksGrid.appendChild(card);
+});
+
+const workOverlay = document.getElementById('workOverlay');
+const ovNum = document.getElementById('ovNum'), ovTitle = document.getElementById('ovTitle'), ovEn = document.getElementById('ovEn');
+const ovDesc = document.getElementById('ovDesc'), ovGallery = document.getElementById('ovGallery'), ovProcess = document.getElementById('ovProcess');
+function openWork(w) {
+  ovNum.textContent = w.num; ovTitle.textContent = w.title; ovEn.textContent = w.en;
+  ovDesc.textContent = w.desc; ovProcess.textContent = w.process;
+  ovGallery.innerHTML = '';
+  for (let i = 1; i <= w.count; i++) {
+    const img = document.createElement('img');
+    img.src = 'assets/works/' + w.id + '/' + i + '.jpg';
+    img.alt = w.title + ' 图 ' + i; img.loading = 'lazy';
+    img.addEventListener('click', () => openLb(img.src, img.alt));
+    ovGallery.appendChild(img);
+  }
+  workOverlay.classList.add('open'); workOverlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden'; workOverlay.scrollTop = 0;
+}
+function closeWork() { workOverlay.classList.remove('open'); workOverlay.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+document.getElementById('overlayClose').addEventListener('click', closeWork);
+workOverlay.addEventListener('click', e => { if (e.target === workOverlay) closeWork(); });
+
 const lightbox = document.createElement('div');
 lightbox.className = 'lightbox';
 lightbox.innerHTML = '<button class="lb-close" aria-label="关闭">✕</button><img class="lb-img" alt="">';
 document.body.appendChild(lightbox);
 const lbImg = lightbox.querySelector('.lb-img');
-const openLb = (src, alt) => { lbImg.src = src; lbImg.alt = alt || ''; lightbox.classList.add('open'); document.body.style.overflow = 'hidden'; };
-const closeLb = () => { lightbox.classList.remove('open'); document.body.style.overflow = ''; };
+function openLb(src, alt) { lbImg.src = src; lbImg.alt = alt || ''; lightbox.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeLb() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
 lightbox.querySelector('.lb-close').addEventListener('click', closeLb);
-lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLb(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLb(); closeWork(); } });
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });
 
-// ---------- 生成作品分类卡片 ----------
-const worksGrid = document.getElementById('worksGrid');
-if (worksGrid) {
-  WORKS.forEach(w => {
-    const card = document.createElement('a');
-    card.className = 'work-cat-card reveal';
-    card.href = '#' + w.id;
-    card.innerHTML =
-      '<img src="assets/works/' + w.id + '/1.jpg" alt="' + w.title + '" loading="lazy">' +
-      '<div class="cat-cover">' +
-        '<span class="cat-num">' + w.num + '</span>' +
-        '<h3>' + w.title + '</h3>' +
-        '<small>' + w.en + ' · ' + w.count + ' 张</small>' +
-      '</div>';
-    card.addEventListener('click', (e) => { e.preventDefault(); openWork(w); });
-    worksGrid.appendChild(card);
-    card.classList.add('in');
-  });
-}
-
-// ---------- 作品详情弹层 ----------
-const workOverlay = document.getElementById('workOverlay');
-const ovNum = document.getElementById('ovNum');
-const ovTitle = document.getElementById('ovTitle');
-const ovEn = document.getElementById('ovEn');
-const ovDesc = document.getElementById('ovDesc');
-const ovGallery = document.getElementById('ovGallery');
-const ovProcess = document.getElementById('ovProcess');
-
-function openWork(w) {
-  ovNum.textContent = w.num;
-  ovTitle.textContent = w.title;
-  ovEn.textContent = w.en;
-  ovDesc.textContent = w.desc;
-  ovProcess.textContent = w.process;
-  ovGallery.innerHTML = '';
-  for (let i = 1; i <= w.count; i++) {
-    const img = document.createElement('img');
-    img.src = 'assets/works/' + w.id + '/' + i + '.jpg';
-    img.alt = w.title + ' 图 ' + i;
-    img.loading = 'lazy';
-    img.addEventListener('click', () => openLb(img.src, img.alt));
-    img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(img.src, img.alt); } });
-    ovGallery.appendChild(img);
-  }
-  workOverlay.classList.add('open');
-  workOverlay.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-  workOverlay.scrollTop = 0;
-}
-
-function closeWork() {
-  workOverlay.classList.remove('open');
-  workOverlay.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-}
-
-document.getElementById('overlayClose').addEventListener('click', closeWork);
-workOverlay.addEventListener('click', (e) => { if (e.target === workOverlay) closeWork(); });
-
-// ---------- 回到顶部按钮 ----------
-const toTop = document.createElement('button');
-toTop.className = 'to-top';
-toTop.innerHTML = '↑';
-toTop.setAttribute('aria-label', '回到顶部');
-document.body.appendChild(toTop);
-window.addEventListener('scroll', () => { toTop.classList.toggle('show', window.scrollY > 600); }, { passive: true });
-toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-// ---------- 平滑滚动 ----------
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', (e) => {
-    const id = anchor.getAttribute('href');
-    if (id === '#') return;
-    const target = document.querySelector(id);
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeLb(); closeWork(); document.querySelectorAll('.modal.open').forEach(closeModal); }
 });
 
-// ---------- 滚动时导航高亮 ----------
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav a');
-if ('IntersectionObserver' in window) {
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = '#' + entry.target.id;
-        navLinks.forEach(a => a.style.color = a.getAttribute('href') === id ? '#1b2f6b' : '');
-      }
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  sections.forEach(s => sectionObserver.observe(s));
-}
+// ============ 动画循环 ============
+const clock = new THREE.Clock();
+const labelWorld = new THREE.Vector3();
+function animate() {
+  const t = clock.getElapsedTime();
+  controls.update();
 
-console.log('Portfolio loaded ✦');
+  // 海洋波浪
+  const pos = oceanVerts;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i);
+    pos.setZ(i, Math.sin(x * 0.18 + t * 1.2) * 0.4 + Math.cos(y * 0.18 + t * 1.5) * 0.4);
+  }
+  pos.needsUpdate = true;
+  ocean.rotation.z = Math.sin(t * 0.25) * 0.012;
+
+  // 人物浮动 + 物品微动
+  character.position.y = 1.9 + Math.sin(t * 1.8) * 0.08;
+  character.rotation.y = Math.sin(t * 0.8) * 0.25;
+  book.rotation.y = Math.sin(t * 0.6) * 0.12;
+  phone.rotation.y = Math.sin(t * 0.7 + 1) * 0.15;
+
+  // 树微摆
+  sakura.rotation.z = Math.sin(t * 0.5) * 0.02;
+  palm.rotation.z = Math.sin(t * 0.6 + 1) * 0.03;
+
+  // 云朵漂移
+  clouds.forEach((c, i) => { c.position.x += Math.sin(t * 0.1 + i) * 0.004; });
+
+  // 帆船起伏
+  boat.position.y = -0.2 + Math.sin(t * 1.1) * 0.12;
+  boat.rotation.z = Math.sin(t * 0.9) * 0.06;
+
+  // 海鸥绕飞
+  birds.forEach((b, i) => {
+    const a = t * 0.4 + i * 2.1;
+    b.position.x = Math.cos(a) * (16 + i * 3);
+    b.position.z = Math.sin(a) * (14 + i * 3);
+    b.position.y = 9 + i * 1.5 + Math.sin(t * 1.5 + i) * 1.2;
+    b.rotation.y = -a + Math.PI / 2;
+  });
+
+  // 樱花飘落
+  const p = petalGeo.attributes.position.array;
+  for (let i = 0; i < petalCount; i++) {
+    p[i * 3 + 1] -= 0.03;
+    p[i * 3] += Math.sin(t + i) * 0.004;
+    if (p[i * 3 + 1] < -1) { p[i * 3 + 1] = 26 + Math.random() * 6; p[i * 3] = (Math.random() - 0.5) * 44; p[i * 3 + 2] = (Math.random() - 0.5) * 44; }
+  }
+  petalGeo.attributes.position.needsUpdate = true;
+
+  // 更新标签
+  clickables.forEach(obj => {
+    obj.getWorldPosition(labelWorld);
+    labelWorld.y += 1.5;
+    labelWorld.project(camera);
+    const el = obj.userData.labelEl;
+    if (labelWorld.z < 1 && labelWorld.z > -1) {
+      el.style.opacity = '1';
+      el.style.transform = 'translate(-50%, -100%) translate(' + ((labelWorld.x * 0.5 + 0.5) * innerWidth) + 'px,' + ((-labelWorld.y * 0.5 + 0.5) * innerHeight) + 'px)';
+    } else {
+      el.style.opacity = '0';
+    }
+  });
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});

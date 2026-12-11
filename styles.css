@@ -95,14 +95,17 @@ a{color:inherit;text-decoration:none}
 .overlay-head .cat-num{font-family:Georgia,serif;font-style:italic;font-size:46px;color:#9cc6e2;line-height:1}
 .overlay-head h2{font-family:var(--serif);font-size:clamp(26px,4vw,40px);color:var(--ink);line-height:1.2}
 .cat-en{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:#7ea2bb;margin-top:4px}
-.overlay-desc{color:#33526b;font-size:15px;max-width:720px;margin-bottom:26px;line-height:1.9}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:30px}
-.gallery-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:1px solid var(--border);cursor:zoom-in;transition:.25s;background:#fff}
-.gallery-grid img:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.overlay-process{background:rgba(255,255,255,.72);border:1px solid var(--border);border-radius:18px;padding:22px}
-.overlay-process h4{font-family:var(--serif);font-size:18px;color:#123a57;margin-bottom:8px}
-.overlay-process h4 small{font-family:var(--mono);font-size:11px;color:#7ea2bb;letter-spacing:.14em;font-weight:400}
-.overlay-process p{font-size:13.5px;color:#33526b;line-height:1.9}
+.sec{margin-top:30px}
+.sec-title{font-family:var(--serif);font-size:20px;color:#123a57;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sec-title span{font-family:Georgia,serif;font-style:italic;font-size:26px;color:#9cc6e2;line-height:1}
+.sec-title small{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#7ea2bb;font-weight:400}
+.lr{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:center}
+.lr-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.lr-text{font-size:14px;color:#33526b;line-height:2}
+.summary-text{font-size:14px;color:#33526b;line-height:2;background:rgba(255,255,255,.6);border:1px solid var(--border);border-radius:16px;padding:20px 22px}
+.masonry{columns:3;column-gap:12px}
+.masonry img{width:100%;height:auto;margin-bottom:12px;border-radius:12px;border:1px solid var(--border);cursor:zoom-in;transition:.25s;background:#fff;break-inside:avoid;display:block}
+.masonry img:hover{transform:scale(1.02)}
 
 /* ---------- 简历 ---------- */
 .resume-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -148,7 +151,8 @@ a{color:inherit;text-decoration:none}
   .modal-body{padding:8px 20px 28px}
   .island-title{top:6%}
   .it-kicker{font-size:9px;letter-spacing:.22em}
-  .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+  .lr{grid-template-columns:1fr}
+  .masonry{columns:2}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}

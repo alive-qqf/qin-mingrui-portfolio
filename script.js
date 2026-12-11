@@ -4,17 +4,21 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 // ============ 作品数据 ============
 const WORKS = [
   { id: 'poster', num: '01', title: '工作海报设计', en: 'POSTER DESIGN', count: 8,
-    desc: '在职期间的海报与宣传物料设计，涵盖品牌视觉、活动主视觉与社交媒体海报。',
-    process: '从需求沟通、创意构思到版式设计、定稿输出，注重信息层级、色彩搭配与视觉节奏。' },
+    concept: '围绕品牌与活动需求，提炼核心信息与视觉符号，用色彩、构图与排版建立一目了然的视觉层级，让海报在短时间内抓住观者注意力。',
+    process: '从需求沟通、创意构思到版式设计、定稿输出，反复调整信息层级、色彩搭配与字体排布，确保画面既有美感又能准确传达信息。',
+    summary: '通过多张海报与宣传物料的实践，掌握了从需求到成稿的完整流程，对信息层级、色彩运用与视觉节奏有了更系统的理解，也为后续的品牌视觉构建积累了经验。' },
   { id: 'spoon', num: '02', title: '手工雕刻木勺', en: 'HAND-CARVED SPOON', count: 10,
-    desc: '木工手作练习，从选料、塑形到打磨成型，感受材料与工具之间的对话。',
-    process: '选料 → 粗坯切割 → 雕刻塑形 → 打磨 → 上油养护。' },
+    concept: '从一块木料到日常器皿，探索手作与自然材料的对话。尊重木纹与木性，让每一把勺子都保留手工的温度与独一无二的纹理。',
+    process: '选料 → 粗坯切割 → 雕刻塑形 → 反复打磨 → 上油养护。根据木料纹理调整刀法与力度，让造型服务于握持的舒适度。',
+    summary: '通过木勺从无到有的制作，深入理解了材料特性与工具使用的关系，也体会到手作过程中耐心与专注的价值——作品既是实用器，也是时间的痕迹。' },
   { id: 'dye', num: '03', title: '扎染', en: 'INDIGO TIE-DYE', count: 31,
-    desc: '非遗蓝染的当代转译，以植物浸染与手工扎结为核心，让传统工艺融入日常。',
-    process: '染料浓度 1:10、浸染 10 分钟；通过扎结松紧与浸染时长控制靛蓝渗透层次，探索肌理与纹样的可能性。' },
+    concept: '以非遗蓝染的当代转译为方向，坚持「工艺保留 + 功能适配 + 审美创新」，让传统扎染工艺进入现代日常生活。',
+    process: '染料浓度 1:10、浸染 10 分钟；通过扎结松紧与浸染时长控制靛蓝渗透层次，探索肌理与纹样的多种可能，每一块染布都独一无二。',
+    summary: '扎染的魅力在于每一次浸染的偶然与不可复制。通过系统的实验与记录，我掌握了可控的肌理语言，也让蓝染从「被观看的展品」变为「可使用的日常」——这是非遗活态传承的一种可能。' },
   { id: 'statue', num: '04', title: '静态石膏像', en: 'PLASTER STUDY', count: 9,
-    desc: '石膏像写生与造型基础训练，锻炼对形体、明暗与空间关系的观察与表现。',
-    process: '构图起形 → 铺大关系 → 深入刻画 → 整体调整。' }
+    concept: '通过石膏像写生训练对形体、明暗与空间关系的观察与表现，夯实造型基本功，为产品设计的造型能力打下基础。',
+    process: '构图起形 → 铺大关系 → 深入刻画 → 整体调整。在反复观察与比较中，把握形体的转折与明暗的层次。',
+    summary: '石膏像练习让我建立了对形体结构的敏感与严谨的观察方法，这种造型能力直接作用于后来的产品与视觉设计，是设计能力的重要基石。' }
 ];
 
 // ============ 场景 ============
@@ -369,10 +373,16 @@ WORKS.forEach(w => {
 
 const workOverlay = document.getElementById('workOverlay');
 const ovNum = document.getElementById('ovNum'), ovTitle = document.getElementById('ovTitle'), ovEn = document.getElementById('ovEn');
-const ovDesc = document.getElementById('ovDesc'), ovGallery = document.getElementById('ovGallery'), ovProcess = document.getElementById('ovProcess');
+const ovConcept = document.getElementById('ovConcept'), ovProcess = document.getElementById('ovProcess'), ovSummary = document.getElementById('ovSummary');
+const ovConceptImg = document.getElementById('ovConceptImg'), ovProcessImg = document.getElementById('ovProcessImg');
+const ovGallery = document.getElementById('ovGallery');
 function openWork(w) {
   ovNum.textContent = w.num; ovTitle.textContent = w.title; ovEn.textContent = w.en;
-  ovDesc.textContent = w.desc; ovProcess.textContent = w.process;
+  ovConcept.textContent = w.concept; ovProcess.textContent = w.process; ovSummary.textContent = w.summary;
+  ovConceptImg.src = 'assets/works/' + w.id + '/1.jpg';
+  ovConceptImg.alt = w.title + ' 构思';
+  ovProcessImg.src = 'assets/works/' + w.id + '/2.jpg';
+  ovProcessImg.alt = w.title + ' 过程';
   ovGallery.innerHTML = '';
   for (let i = 1; i <= w.count; i++) {
     const img = document.createElement('img');

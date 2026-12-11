@@ -4,21 +4,25 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 // ============ 作品数据 ============
 const WORKS = [
   { id: 'poster', num: '01', title: '工作海报设计', en: 'POSTER DESIGN', count: 8,
-    concept: '围绕品牌与活动需求，提炼核心信息与视觉符号，用色彩、构图与排版建立一目了然的视觉层级，让海报在短时间内抓住观者注意力。',
-    process: '从需求沟通、创意构思到版式设计、定稿输出，反复调整信息层级、色彩搭配与字体排布，确保画面既有美感又能准确传达信息。',
-    summary: '通过多张海报与宣传物料的实践，掌握了从需求到成稿的完整流程，对信息层级、色彩运用与视觉节奏有了更系统的理解，也为后续的品牌视觉构建积累了经验。' },
+    tags: ['Photoshop', 'AI', '版式设计', '品牌视觉'],
+    concept: '围绕品牌与活动的传播目标，先明确海报的核心信息与目标人群，再提炼最能打动人心的视觉符号。通过主次分明的信息层级、契合主题的色彩体系与富有节奏的版式构图，让海报在纷杂的信息环境中一眼被看见、被记住。',
+    process: '① 需求沟通：明确主题、目标人群与投放场景；② 创意构思：头脑风暴、提炼核心视觉符号、绘制草图；③ 版式设计：确定构图骨架、字体与配色方案；④ 细节打磨：反复调整字距、留白与视觉重心；⑤ 定稿输出：适配不同尺寸与媒介的导出规范。',
+    summary: '通过多张海报与宣传物料的完整实践，我建立起了「从需求到成稿」的系统设计流程，对信息层级、色彩心理与视觉节奏的掌控更加熟练，也深刻理解了设计为传播服务这一核心——好看只是起点，有效传达才是目的。' },
   { id: 'spoon', num: '02', title: '手工雕刻木勺', en: 'HAND-CARVED SPOON', count: 10,
-    concept: '从一块木料到日常器皿，探索手作与自然材料的对话。尊重木纹与木性，让每一把勺子都保留手工的温度与独一无二的纹理。',
-    process: '选料 → 粗坯切割 → 雕刻塑形 → 反复打磨 → 上油养护。根据木料纹理调整刀法与力度，让造型服务于握持的舒适度。',
-    summary: '通过木勺从无到有的制作，深入理解了材料特性与工具使用的关系，也体会到手作过程中耐心与专注的价值——作品既是实用器，也是时间的痕迹。' },
+    tags: ['木工', '手工雕刻', '胡桃木', '雕刻刀'],
+    concept: '从一块原木到一把趁手的木勺，我尝试在手作中找回人与材料的直接对话。尊重木纹的走向与木性的软硬，让每一刀的力度都服务于最终的握持体验，也让每把勺子因手作而独一无二。',
+    process: '① 选料：挑选纹理清晰、无结疤的木料；② 粗坯：用锯子切出勺子的大致轮廓；③ 雕刻：用雕刻刀由浅入深挖出勺窝、削出勺柄曲线；④ 打磨：从粗砂到细砂逐级打磨至温润；⑤ 上油：涂抹木蜡油养护，防水并凸显木纹。',
+    summary: '木勺的制作让我真正理解了「器以用为美」——设计不只关乎造型，更关乎材料、工艺与使用体验的统一。反复的雕刻与打磨也磨炼了耐心与专注，让我体会到手作造物背后时间与温度的价值。' },
   { id: 'dye', num: '03', title: '扎染', en: 'INDIGO TIE-DYE', count: 31,
-    concept: '以非遗蓝染的当代转译为方向，坚持「工艺保留 + 功能适配 + 审美创新」，让传统扎染工艺进入现代日常生活。',
-    process: '染料浓度 1:10、浸染 10 分钟；通过扎结松紧与浸染时长控制靛蓝渗透层次，探索肌理与纹样的多种可能，每一块染布都独一无二。',
-    summary: '扎染的魅力在于每一次浸染的偶然与不可复制。通过系统的实验与记录，我掌握了可控的肌理语言，也让蓝染从「被观看的展品」变为「可使用的日常」——这是非遗活态传承的一种可能。' },
+    tags: ['蓝染', '扎结', '植物染料', '天然靛蓝'],
+    concept: '扎染是我研究「非遗蓝染当代转译」的起点。传统蓝染因应用场景单一而逐渐脱离日常，我希望在保留植物浸染与手工扎结核心工艺的前提下，通过简化纹样、适配功能与更新审美，让这项古老技艺重新进入当代生活。',
+    process: '① 备料：选用有机棉麻、天然靛蓝染料，按 1:10 调配染液；② 扎结：用线绳对布料进行松紧不同的捆扎，形成防染区；③ 浸染：入缸浸染约 10 分钟，取出氧化呈蓝；④ 复染：多次浸染加深层次；⑤ 拆线清洗：拆开扎结、清水漂洗、晾干定色。',
+    summary: '扎染最大的魅力在于偶然性——扎结的松紧、浸染的时长共同决定了靛蓝在布面上留下的独一无二的痕迹。通过系统实验与参数记录，我把这种偶然转化为可复现的肌理语言，也让蓝染从「被观看的展品」变为「可使用的日常」，为非遗的活态传承提供了一种可能。' },
   { id: 'statue', num: '04', title: '静态石膏像', en: 'PLASTER STUDY', count: 9,
-    concept: '通过石膏像写生训练对形体、明暗与空间关系的观察与表现，夯实造型基本功，为产品设计的造型能力打下基础。',
-    process: '构图起形 → 铺大关系 → 深入刻画 → 整体调整。在反复观察与比较中，把握形体的转折与明暗的层次。',
-    summary: '石膏像练习让我建立了对形体结构的敏感与严谨的观察方法，这种造型能力直接作用于后来的产品与视觉设计，是设计能力的重要基石。' }
+    tags: ['素描', '造型基础', '明暗关系', '观察方法'],
+    concept: '石膏像写生是造型训练的基本功，旨在通过长期作业建立对形体结构、明暗关系与空间层次的敏感度。稳定的光源与纯白的形体，让我能专注于观察与表现，而非被色彩干扰。',
+    process: '① 构图起形：确定主体在画面中的位置与比例，抓准大轮廓；② 铺大关系：区分受光与背光，建立整体明暗基调；③ 深入刻画：从明暗交界线入手，表现形体转折与质感；④ 整体调整：退远观察，协调虚实与主次，把握整体。',
+    summary: '石膏像练习夯实了我的造型基础，更重要的是养成了严谨的观察方法——先整体后局部、先比较再刻画。这种对形体与空间的理解，直接迁移到了之后的产品造型与视觉设计中，成为我设计能力的重要基石。' }
 ];
 
 // ============ 场景 ============
@@ -425,11 +429,14 @@ WORKS.forEach(w => {
 
 const workOverlay = document.getElementById('workOverlay');
 const ovNum = document.getElementById('ovNum'), ovTitle = document.getElementById('ovTitle'), ovEn = document.getElementById('ovEn');
+const ovTags = document.getElementById('ovTags');
 const ovConcept = document.getElementById('ovConcept'), ovProcess = document.getElementById('ovProcess'), ovSummary = document.getElementById('ovSummary');
 const ovConceptImg = document.getElementById('ovConceptImg'), ovProcessImg = document.getElementById('ovProcessImg');
 const ovGallery = document.getElementById('ovGallery');
 function openWork(w) {
   ovNum.textContent = w.num; ovTitle.textContent = w.title; ovEn.textContent = w.en;
+  ovTags.innerHTML = '';
+  (w.tags || []).forEach(t => { const s = document.createElement('span'); s.textContent = t; ovTags.appendChild(s); });
   ovConcept.textContent = w.concept; ovProcess.textContent = w.process; ovSummary.textContent = w.summary;
   ovConceptImg.src = 'assets/works/' + w.id + '/1.jpg';
   ovConceptImg.alt = w.title + ' 构思';

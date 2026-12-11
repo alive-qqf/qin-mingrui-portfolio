@@ -1,0 +1,15 @@
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# WorkBuddy 工作区缓存
+.workbuddy/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 本地预览快照（如需保留可移除此行）
+website-preview.jpg

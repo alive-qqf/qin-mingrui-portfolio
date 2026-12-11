@@ -513,10 +513,10 @@ function place(obj, x, y, z, label, modal) {
   clickables.push(obj);
   return obj;
 }
-const book = place(makeBook(), 0.4, 1.1, -5.2, '📖 作品集', 'modalWorks');
+const book = place(makeBook(), 0.4, 1.1, -4.7, '📖 作品集', 'modalWorks');
 const character = place(makeCharacter(), 1.8, 0, -1.2, '👤 关于我', 'modalAbout');
-const paper = place(makePaper(), -1.2, 1.1, -5.2, '📄 简历', 'modalResume');
-const phone = place(makePhone(), 1.0, 1.1, -5.0, '☎️ 联系', 'modalContact');
+const paper = place(makePaper(), -1.7, 1.1, -4.7, '📄 简历', 'modalResume');
+const phone = place(makePhone(), 1.7, 1.1, -4.7, '☎️ 联系', 'modalContact');
 const qiushui = place(makeQiushui(), 4.2, 0, 1.5, '🌿 秋水', 'modalGame');
 const map = place(makeMap(), -2.6, 1.1, 1.5, '🗺️ 足迹', 'modalFootprint');
 const robot = place(makeRobot(), 3.2, 0, 2.6, '🤖 AI 分身', 'modalChat');

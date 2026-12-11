@@ -12,7 +12,7 @@
   --sakura:#ffb7d5;
   --border:rgba(30,70,100,.14);
   --shadow:0 18px 50px rgba(20,60,100,.14);
-  --serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",Georgia,serif;
+  --serif:'ZCOOL KuaiLe',"Songti SC","STSong","Noto Serif CJK SC","SimSun",sans-serif;
   --sans:-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
   --mono:"SFMono-Regular", Consolas, "Courier New", monospace;
 }

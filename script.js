@@ -543,7 +543,7 @@ renderer.domElement.addEventListener('pointermove', e => {
   pointer.y = -(e.clientY / innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
   const hits = raycaster.intersectObjects(clickables, true);
-  renderer.domElement.style.cursor = hits.length ? 'pointer' : 'var(--cursor-palm)';
+  renderer.domElement.style.cursor = hits.length ? 'pointer' : 'var(--cursor-blossom)';
 });
 function pick(e) {
   pointer.x = (e.clientX / innerWidth) * 2 - 1;

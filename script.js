@@ -186,6 +186,52 @@ function makePiano() {
 }
 const piano = makePiano(); piano.position.set(-5.2, 0, -3.2); piano.rotation.y = 0.5; scene.add(piano);
 
+// 地毯
+const rug = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 0.04, 32), mat(0x9a7b6a));
+rug.position.set(1.5, 0.02, -2); scene.add(rug);
+
+// 椅子
+function makeChair() {
+  const g = new THREE.Group();
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.1, 0.8), mat(0xc9a06a)); seat.position.y = 0.6; g.add(seat);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.9, 0.1), mat(0xc9a06a)); back.position.set(0, 1.05, -0.35); g.add(back);
+  [[-0.35, -0.35], [0.35, -0.35], [-0.35, 0.35], [0.35, 0.35]].forEach(([x, z]) => {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.6, 8), mat(0x8a5a3b)); leg.position.set(x, 0.3, z); g.add(leg);
+  });
+  return g;
+}
+const chair = makeChair(); chair.position.set(0, 0, 2.7); scene.add(chair);
+
+// 书架
+function makeBookshelf() {
+  const g = new THREE.Group();
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.2, 0.5), mat(0x8a5a3b)); frame.position.y = 1.1; g.add(frame);
+  const colors = [0xff8fb5, 0x9fd4f0, 0xffd166, 0xb79cff, 0x6ec9a8];
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 4; col++) {
+      const book = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.4 + (col % 3) * 0.08, 0.26), mat(colors[(row * 4 + col) % 5]));
+      book.position.set(-0.5 + col * 0.34, 0.35 + row * 0.75, 0); g.add(book);
+    }
+  }
+  return g;
+}
+const bookshelf = makeBookshelf(); bookshelf.position.set(-6.4, 0, -1); bookshelf.rotation.y = 0.4; scene.add(bookshelf);
+
+// 盆栽
+function makePlant() {
+  const g = new THREE.Group();
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.25, 0.5, 12), mat(0xc97b5a)); pot.position.y = 0.25; g.add(pot);
+  const leaves = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 10), mat(0x5a9e4a)); leaves.position.y = 0.85; leaves.scale.y = 0.7; g.add(leaves);
+  return g;
+}
+const plant = makePlant(); plant.position.set(-5.5, 0, 2.2); scene.add(plant);
+
+// 挂钟
+const clockFace = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.08, 24), mat(0xffffff));
+clockFace.rotation.x = Math.PI / 2; clockFace.position.set(0, 5.5, -6.62); scene.add(clockFace);
+const clockHand = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.3, 0.02), mat(0x22242a));
+clockHand.position.set(0, 5.55, -6.56); scene.add(clockHand);
+
 // ============ 樱花树（右侧） ============
 function makeSakura() {
   const g = new THREE.Group();
@@ -359,13 +405,44 @@ function pick(e) {
   pointer.x = (e.clientX / innerWidth) * 2 - 1;
   pointer.y = -(e.clientY / innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
+  // 钢琴：弹音符
+  if (raycaster.intersectObjects([piano], true).length) { playPianoNote(); return; }
   const hits = raycaster.intersectObjects(clickables, true);
   if (hits.length) {
     let o = hits[0].object;
     while (o && !o.userData.modal) o = o.parent;
-    if (o && o.userData.modal) openModal(o.userData.modal);
+    if (o && o.userData.modal) { focusObj = o; focusModal = o.userData.modal; focusStart = performance.now(); controls.autoRotate = false; }
   }
 }
+
+// 钢琴音符 + 声音
+const pianoNotes = ['♪', '♫', '♩'];
+let audioCtxPiano = null;
+function playPianoNote() {
+  piano.getWorldPosition(labelWorld);
+  labelWorld.y += 1.6;
+  labelWorld.project(camera);
+  const note = document.createElement('div');
+  note.className = 'piano-note';
+  note.textContent = pianoNotes[Math.floor(Math.random() * 3)];
+  note.style.left = (labelWorld.x * 0.5 + 0.5) * innerWidth + 'px';
+  note.style.top = (-labelWorld.y * 0.5 + 0.5) * innerHeight + 'px';
+  document.body.appendChild(note);
+  setTimeout(() => note.remove(), 1200);
+  try {
+    if (!audioCtxPiano) audioCtxPiano = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtxPiano.createOscillator();
+    const g = audioCtxPiano.createGain();
+    o.type = 'triangle';
+    o.frequency.value = 380 + Math.floor(Math.random() * 12) * 45;
+    g.gain.value = 0.14;
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtxPiano.currentTime + 0.5);
+    o.connect(g); g.connect(audioCtxPiano.destination);
+    o.start(); o.stop(audioCtxPiano.currentTime + 0.5);
+  } catch (err) {}
+}
+
+let focusObj = null, focusModal = null, focusStart = 0;
 
 // ============ 模态框 ============
 function openModal(id) { const m = document.getElementById(id); if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; } }
@@ -545,6 +622,22 @@ const labelWorld = new THREE.Vector3();
 function animate() {
   const t = clock.getElapsedTime();
   controls.update();
+
+  // 点击聚焦（镜头平滑靠近）
+  if (focusObj) {
+    const ft = (performance.now() - focusStart) / 650;
+    if (ft >= 1) {
+      openModal(focusModal);
+      focusObj = null; focusModal = null;
+      controls.autoRotate = true;
+    } else {
+      const fpos = new THREE.Vector3();
+      focusObj.getWorldPosition(fpos);
+      controls.target.lerp(fpos, 0.12);
+      const dir = new THREE.Vector3().subVectors(camera.position, fpos);
+      if (dir.length() > 8) { dir.normalize(); camera.position.lerp(fpos.clone().add(dir.multiplyScalar(8)), 0.08); }
+    }
+  }
 
   // 水面波动
   const pos = oceanVerts;

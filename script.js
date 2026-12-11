@@ -141,7 +141,7 @@ makePoster(-3.6, 3.0, 0.7, 0.9, 0x9fd4f0);
 const smiley = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 16), mat(0xffd166));
 smiley.position.set(-1.0, 5.9, -6.6); scene.add(smiley);
 const smileEye1 = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), mat(0x22242a));
-smiley.position.set(-1.1, 6.0, -6.5); smileEye1.position.set(-1.1, 6.0, -6.45); scene.add(smileEye1);
+smileEye1.position.set(-1.1, 6.0, -6.45); scene.add(smileEye1);
 const smileEye2 = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), mat(0x22242a));
 smileEye2.position.set(-0.9, 6.0, -6.45); scene.add(smileEye2);
 const heart = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), mat(0xff6b8a));
@@ -607,8 +607,17 @@ function shootBall() {
 }
 
 // ============ 模态框 ============
-function openModal(id) { const m = document.getElementById(id); if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; } }
-function closeModal(m) { m.classList.remove('open'); document.body.style.overflow = ''; }
+function syncPageScroll() {
+  const hasOpenLayer = document.querySelector('.modal.open') ||
+    (typeof workOverlay !== 'undefined' && workOverlay.classList.contains('open')) ||
+    (typeof lightbox !== 'undefined' && lightbox.classList.contains('open'));
+  document.body.style.overflow = hasOpenLayer ? 'hidden' : '';
+}
+function openModal(id) {
+  const m = document.getElementById(id);
+  if (m) { m.classList.add('open'); syncPageScroll(); }
+}
+function closeModal(m) { m.classList.remove('open'); syncPageScroll(); }
 document.querySelectorAll('.modal').forEach(m => {
   m.querySelectorAll('[data-close]').forEach(c => c.addEventListener('click', () => closeModal(m)));
 });
@@ -771,18 +780,10 @@ function openWork(w) {
   ovConceptImg.alt = w.title + ' 构思';
   ovProcessImg.src = 'assets/works/' + w.id + '/2.jpg';
   ovProcessImg.alt = w.title + ' 过程';
-  ovGallery.innerHTML = '';
-  for (let i = 1; i <= w.count; i++) {
-    const img = document.createElement('img');
-    img.src = 'assets/works/' + w.id + '/' + i + '.jpg';
-    img.alt = w.title + ' 图 ' + i; img.loading = 'lazy';
-    img.addEventListener('click', () => openLb(img.src, img.alt));
-    ovGallery.appendChild(img);
-  }
   workOverlay.classList.add('open'); workOverlay.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden'; workOverlay.scrollTop = 0;
 }
-function closeWork() { workOverlay.classList.remove('open'); workOverlay.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+function closeWork() { workOverlay.classList.remove('open'); workOverlay.setAttribute('aria-hidden', 'true'); syncPageScroll(); }
 document.getElementById('overlayClose').addEventListener('click', closeWork);
 workOverlay.addEventListener('click', e => { if (e.target === workOverlay) closeWork(); });
 
@@ -792,8 +793,8 @@ lightbox.innerHTML = '<button class="lb-close" aria-label="关闭">✕</button><
 document.body.appendChild(lightbox);
 const lbImg = lightbox.querySelector('.lb-img');
 const lbCaption = lightbox.querySelector('.lb-caption');
-function openLb(src, alt, caption) { lbImg.src = src; lbImg.alt = alt || ''; lbCaption.textContent = caption || ''; lightbox.classList.add('open'); document.body.style.overflow = 'hidden'; }
-function closeLb() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+function openLb(src, alt, caption) { lbImg.src = src; lbImg.alt = alt || ''; lbCaption.textContent = caption || ''; lightbox.classList.add('open'); syncPageScroll(); }
+function closeLb() { lightbox.classList.remove('open'); syncPageScroll(); }
 lightbox.querySelector('.lb-close').addEventListener('click', closeLb);
 lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });
 

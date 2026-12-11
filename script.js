@@ -51,7 +51,17 @@ const WORKS = [
       { t: '核对与导出', d: '核对时间、价格、地址、电话与二维码，导出适配移动端发布的成品。' }
     ],
     summary: '这一组练习了品牌统一与主题差异化之间的平衡：同一标识与版式骨架保证识别度，色彩与图形让每张海报各具情境。海报首先是信息传达，其次才是审美；部分画面文字信息偏密，手机上可进一步压缩副文案、突出主标题与行动指令。',
-    takeaway: '传达为先 · 审美为后' }
+    takeaway: '传达为先 · 审美为后',
+    posters: [
+      { title: '希遇 · 婚礼秀', en: 'WEDDING SHOW', cat: '活动主视觉', desc: '以羽毛般的柔和肌理与流动的绿色笔触营造浪漫、轻盈的婚礼氛围。' },
+      { title: '端午节主题海报', en: 'RICE DUMPLING FESTIVAL', cat: '节日主题', desc: '以水墨浪潮与龙舟剪影建立节日联想，传统文化元素与现代留白相结合。' },
+      { title: '天马跃步 · 祥瑞叩门', en: 'GIFT BOXES', cat: '节庆礼盒', desc: '以高饱和中国红、金色纹样与礼盒产品摄影强化节庆仪式感和礼赠属性。' },
+      { title: '以梦为马 · 不负韶华', en: 'NEW YEAR BANQUET', cat: '节日活动', desc: '将传统纹样、红色骏马插画与复古纸感结合，塑造具有文化气质的新年视觉。' },
+      { title: '自成光芒 · 璀璨如她', en: 'WOMEN\u2019S DAY', cat: '节日营销', desc: '以女性侧影、柔粉渐变和产品静物构建温柔而精致的女性节日氛围。' },
+      { title: '尾牙欢聚 · 悦享佳时', en: 'BANQUET', cat: '酒店宴会', desc: '通过宴会场景摄影、香槟金色调与清晰的信息层级传递高端宴会体验。' },
+      { title: '西南风情 · 特色火锅', en: 'SPECIALTY HOT POTS', cat: '餐饮推广', desc: '以深蓝背景衬托食材摄影，搭配手绘锅具线稿与金色文字形成视觉对比。' },
+      { title: '麦香本味 · 面包盲盒', en: 'BREAD BLIND BOX', cat: '餐饮推广', desc: '以暖棕色摄影背景、面包特写和醒目的价格信息突出产品的香气与购买吸引力。' }
+    ] }
 ];
 
 // ============ 场景 ============
@@ -482,6 +492,20 @@ const ovConcept = document.getElementById('ovConcept'), ovProcess = document.get
 const ovTakeaway = document.getElementById('ovTakeaway');
 const ovConceptImg = document.getElementById('ovConceptImg'), ovProcessImg = document.getElementById('ovProcessImg');
 const ovGallery = document.getElementById('ovGallery');
+const posterFilters = document.getElementById('posterFilters');
+const posterGallery = document.getElementById('posterGallery');
+function renderPosters(posters, cat) {
+  posterGallery.innerHTML = '';
+  const list = (cat && cat !== '全部作品') ? posters.filter(p => p.cat === cat) : posters;
+  list.forEach(p => {
+    const imgNum = posters.indexOf(p) + 1;
+    const card = document.createElement('div');
+    card.className = 'poster-card';
+    card.innerHTML = '<div class="pc-img"><img src="assets/works/poster/' + imgNum + '.jpg" alt="' + p.title + '" loading="lazy"></div><div class="pc-meta"><h3>' + p.title + '</h3><p>' + p.en + '</p><span>' + p.cat + '</span></div>';
+    card.addEventListener('click', () => openLb('assets/works/poster/' + imgNum + '.jpg', p.title, p.title + ' / ' + p.en + ' · ' + p.desc));
+    posterGallery.appendChild(card);
+  });
+}
 function openWork(w) {
   ovNum.textContent = w.num; ovTitle.textContent = w.title; ovEn.textContent = w.en;
   ovTags.innerHTML = '';
@@ -495,6 +519,37 @@ function openWork(w) {
     ovProcess.appendChild(item);
   });
   ovTakeaway.textContent = w.takeaway || '';
+  // 海报分类图集 vs 普通瀑布流
+  if (w.posters) {
+    ovGallery.style.display = 'none';
+    posterFilters.style.display = 'flex';
+    posterGallery.style.display = 'grid';
+    posterFilters.innerHTML = '';
+    const cats = ['全部作品'].concat([...new Set(w.posters.map(p => p.cat))]);
+    cats.forEach(cat => {
+      const b = document.createElement('button');
+      b.className = 'poster-filter' + (cat === '全部作品' ? ' active' : '');
+      b.textContent = cat;
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.poster-filter').forEach(x => x.classList.toggle('active', x === b));
+        renderPosters(w.posters, cat);
+      });
+      posterFilters.appendChild(b);
+    });
+    renderPosters(w.posters, '全部作品');
+  } else {
+    ovGallery.style.display = '';
+    posterFilters.style.display = 'none';
+    posterGallery.style.display = 'none';
+    ovGallery.innerHTML = '';
+    for (let i = 1; i <= w.count; i++) {
+      const img = document.createElement('img');
+      img.src = 'assets/works/' + w.id + '/' + i + '.jpg';
+      img.alt = w.title + ' 图 ' + i; img.loading = 'lazy';
+      img.addEventListener('click', () => openLb(img.src, img.alt));
+      ovGallery.appendChild(img);
+    }
+  }
   ovConceptImg.src = 'assets/works/' + w.id + '/1.jpg';
   ovConceptImg.alt = w.title + ' 构思';
   ovProcessImg.src = 'assets/works/' + w.id + '/2.jpg';
@@ -516,10 +571,11 @@ workOverlay.addEventListener('click', e => { if (e.target === workOverlay) close
 
 const lightbox = document.createElement('div');
 lightbox.className = 'lightbox';
-lightbox.innerHTML = '<button class="lb-close" aria-label="关闭">✕</button><img class="lb-img" alt="">';
+lightbox.innerHTML = '<button class="lb-close" aria-label="关闭">✕</button><img class="lb-img" alt=""><div class="lb-caption"></div>';
 document.body.appendChild(lightbox);
 const lbImg = lightbox.querySelector('.lb-img');
-function openLb(src, alt) { lbImg.src = src; lbImg.alt = alt || ''; lightbox.classList.add('open'); document.body.style.overflow = 'hidden'; }
+const lbCaption = lightbox.querySelector('.lb-caption');
+function openLb(src, alt, caption) { lbImg.src = src; lbImg.alt = alt || ''; lbCaption.textContent = caption || ''; lightbox.classList.add('open'); document.body.style.overflow = 'hidden'; }
 function closeLb() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
 lightbox.querySelector('.lb-close').addEventListener('click', closeLb);
 lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });

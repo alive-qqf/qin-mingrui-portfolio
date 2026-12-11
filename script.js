@@ -6,23 +6,52 @@ const WORKS = [
   { id: 'statue', num: '01', title: '静态石膏像', en: 'PLASTER STUDY', count: 9,
     tags: ['石膏雕塑', '减材造型', '三视图', '手工打磨'],
     concept: '以自然流动形态为灵感，把云气、水纹与生物的曲线转化为抽象有机体量。先在方格纸上绘制正、侧、俯三视图并标注尺寸，确定体块穿插、孔洞与悬挑关系；追求各个角度都有连续的动势轮廓，以圆润实体与通透负形的对比营造轻盈感。',
-    process: '按三视图定位比例，将轮廓转描到石膏块表面；用凿子与锤子沿轮廓粗凿去料，先定大形再处理局部；围绕曲面和孔洞逐步减材，打通负空间并修正连接处；再用刮刀、砂纸修整表面，保留适度手工痕迹；最后对照草图检查重心与稳定性。',
-    summary: '从二维三视图到三维实体，理解了比例、体积、负空间与重心的关系。石膏减材不可逆，必须「先整体、后局部、留余量」。成品线条流畅、孔洞通透，较好表达了抽象雕塑的空间动势；不足是局部连接偏薄、底面积偏小，后续可加固底座、细化转折。' },
+    steps: [
+      { t: '三视图定位与转描', d: '按三视图定位比例，将轮廓转描到石膏块表面。' },
+      { t: '粗凿去料定大形', d: '用凿子与锤子沿轮廓粗凿去料，先定大形再处理局部。' },
+      { t: '减材打通负空间', d: '围绕曲面和孔洞逐步减材，打通负空间并修正连接处。' },
+      { t: '表面修整', d: '用刮刀、砂纸修整表面，保留适度手工痕迹。' },
+      { t: '重心与稳定性检查', d: '对照草图检查重心与稳定性。' }
+    ],
+    summary: '从二维三视图到三维实体，理解了比例、体积、负空间与重心的关系。石膏减材不可逆，必须「先整体、后局部、留余量」。成品线条流畅、孔洞通透，较好表达了抽象雕塑的空间动势；不足是局部连接偏薄、底面积偏小，后续可加固底座、细化转折。',
+    takeaway: '先整体 · 后局部 · 留余量' },
   { id: 'spoon', num: '02', title: '手工雕刻木勺', en: 'HAND-CARVED SPOON', count: 10,
     tags: ['木工', '手工雕刻', '镂空', '系列设计'],
     concept: '以「实用器物＋自然纹饰」为核心，做两把系列木勺：一把取叶与果实的形态，一把取飞鸟与卷草的缠绕姿态。勺柄纹样顺势延伸为勺颈与勺碗，让功能曲线与装饰线条合为一体；深色木料则突出纹理与雕刻层次。',
-    process: '在速写本上确定纹样、比例与勺碗大小；把图样转印到木料上，用线锯沿轮廓锯出毛坯；以台钳固定，用刻刀、凿子雕出柄部起伏；挖凿勺碗，逐层加深并修薄边缘；镂空鸟形与叶间空隙，刻出叶脉、羽毛细节；由粗到细顺木纹打磨、边角倒圆，最后上油或蜡养护。',
-    summary: '完整经历了选料、转印、锯切、凿刻、挖勺、镂空、打磨与表面处理。镂空和勺碗最考验力度控制，过薄易裂、过厚失巧。成品兼具实用与观赏，「叶」与「鸟」两种纹样形成系列呼应；下次可让勺碗更轻薄均匀，握柄更贴合手形。' },
+    steps: [
+      { t: '草图确定纹样比例', d: '在速写本上确定纹样、比例与勺碗大小。' },
+      { t: '转印与锯切毛坯', d: '把图样转印到木料上，用线锯沿轮廓锯出毛坯。' },
+      { t: '雕刻柄部起伏', d: '以台钳固定，用刻刀、凿子雕出柄部起伏。' },
+      { t: '挖凿勺碗', d: '挖凿勺碗，逐层加深并修薄边缘。' },
+      { t: '镂空与刻细节', d: '镂空鸟形与叶间空隙，刻出叶脉、羽毛细节。' },
+      { t: '打磨与上油养护', d: '由粗到细顺木纹打磨、边角倒圆，最后上油或蜡养护。' }
+    ],
+    summary: '完整经历了选料、转印、锯切、凿刻、挖勺、镂空、打磨与表面处理。镂空和勺碗最考验力度控制，过薄易裂、过厚失巧。成品兼具实用与观赏，「叶」与「鸟」两种纹样形成系列呼应；下次可让勺碗更轻薄均匀，握柄更贴合手形。',
+    takeaway: '观察自然 · 理解材料 · 以手塑形' },
   { id: 'dye', num: '03', title: '扎染', en: 'INDIGO TIE-DYE', count: 31,
     tags: ['蓝染', '扎结', '防染', '植物染料'],
     concept: '以蓝白防染为语言，围绕花卉、曼陀罗、蝴蝶与放射纹样展开。通过折叠、卷绕、缝扎获得不同留白：中心对称的花朵、放射状圆盘、条纹与不规则冰裂纹。作品既有装裱布面，也延伸到包袋等日常物品，强调手工的偶然性与唯一性。',
-    process: '先设计图形并选用棉布；按纹样折叠、捆扎或缝扎，细线花卉辅以防染描线；放入靛蓝染缸反复浸染、提拉氧化，使蓝色逐层加深；随后拆扎、漂洗浮色、晾干熨平；最后挑选纹样清晰的布片装裱或缝制成包袋。',
-    summary: '扎染的关键是「扎决定形、染决定层次」，扎结松紧、折叠方式与浸染次数共同影响最终效果，不确定性既是魅力也是难点。细线花卉需要更精细的防染控制；从布片到应用品，体会到图案设计向生活器物延展的可能。' },
+    steps: [
+      { t: '图形设计与选布', d: '先设计图形并选用棉布。' },
+      { t: '折叠捆扎缝扎', d: '按纹样折叠、捆扎或缝扎，细线花卉辅以防染描线。' },
+      { t: '浸染与氧化', d: '放入靛蓝染缸反复浸染、提拉氧化，使蓝色逐层加深。' },
+      { t: '拆扎漂洗晾干', d: '随后拆扎、漂洗浮色、晾干熨平。' },
+      { t: '装裱或缝制', d: '最后挑选纹样清晰的布片装裱或缝制成包袋。' }
+    ],
+    summary: '扎染的关键是「扎决定形、染决定层次」，扎结松紧、折叠方式与浸染次数共同影响最终效果，不确定性既是魅力也是难点。细线花卉需要更精细的防染控制；从布片到应用品，体会到图案设计向生活器物延展的可能。',
+    takeaway: '扎决定形 · 染决定层次' },
   { id: 'poster', num: '04', title: '工作海报设计', en: 'POSTER DESIGN', count: 8,
     tags: ['Photoshop', '品牌视觉', '竖版海报', '节庆设计'],
     concept: '为酒店餐饮与节庆活动设计八张竖版海报，涵盖尾牙宴、西南火锅、面包盲盒、婚礼秀、端午、新年礼盒、跨年自助与女神节。统一在顶部放置品牌标识，以主题决定色调：暖金用于宴席与年礼，灰蓝配黄用于火锅，薄绿用于婚礼，青绿水墨用于端午，朱红剪纸用于跨年，粉色用于女神节；信息层级为「主题—价格／日期—地点—二维码」。',
-    process: '明确活动主题、受众与核心信息；整合实拍场景、菜品摄影与节庆图形素材；在竖版画面中划分标题区、主视觉区与信息区，进行中英文字体组合；调色并叠加光斑或纹理以营造氛围；核对时间、价格、地址、电话与二维码，导出适配移动端发布的成品。',
-    summary: '这一组练习了品牌统一与主题差异化之间的平衡：同一标识与版式骨架保证识别度，色彩与图形让每张海报各具情境。海报首先是信息传达，其次才是审美；部分画面文字信息偏密，手机上可进一步压缩副文案、突出主标题与行动指令。' }
+    steps: [
+      { t: '明确主题与受众', d: '明确活动主题、受众与核心信息。' },
+      { t: '整合视觉素材', d: '整合实拍场景、菜品摄影与节庆图形素材。' },
+      { t: '版式与字体排布', d: '在竖版画面中划分标题区、主视觉区与信息区，进行中英文字体组合。' },
+      { t: '调色营造氛围', d: '调色并叠加光斑或纹理以营造氛围。' },
+      { t: '核对与导出', d: '核对时间、价格、地址、电话与二维码，导出适配移动端发布的成品。' }
+    ],
+    summary: '这一组练习了品牌统一与主题差异化之间的平衡：同一标识与版式骨架保证识别度，色彩与图形让每张海报各具情境。海报首先是信息传达，其次才是审美；部分画面文字信息偏密，手机上可进一步压缩副文案、突出主标题与行动指令。',
+    takeaway: '传达为先 · 审美为后' }
 ];
 
 // ============ 场景 ============
@@ -431,13 +460,22 @@ const workOverlay = document.getElementById('workOverlay');
 const ovNum = document.getElementById('ovNum'), ovTitle = document.getElementById('ovTitle'), ovEn = document.getElementById('ovEn');
 const ovTags = document.getElementById('ovTags');
 const ovConcept = document.getElementById('ovConcept'), ovProcess = document.getElementById('ovProcess'), ovSummary = document.getElementById('ovSummary');
+const ovTakeaway = document.getElementById('ovTakeaway');
 const ovConceptImg = document.getElementById('ovConceptImg'), ovProcessImg = document.getElementById('ovProcessImg');
 const ovGallery = document.getElementById('ovGallery');
 function openWork(w) {
   ovNum.textContent = w.num; ovTitle.textContent = w.title; ovEn.textContent = w.en;
   ovTags.innerHTML = '';
   (w.tags || []).forEach(t => { const s = document.createElement('span'); s.textContent = t; ovTags.appendChild(s); });
-  ovConcept.textContent = w.concept; ovProcess.textContent = w.process; ovSummary.textContent = w.summary;
+  ovConcept.textContent = w.concept; ovSummary.textContent = w.summary;
+  ovProcess.innerHTML = '';
+  (w.steps || []).forEach((s, i) => {
+    const item = document.createElement('div');
+    item.className = 'step-item';
+    item.innerHTML = '<span class="step-no">' + String(i + 1).padStart(2, '0') + '</span><div><b>' + s.t + '</b><p>' + s.d + '</p></div>';
+    ovProcess.appendChild(item);
+  });
+  ovTakeaway.textContent = w.takeaway || '';
   ovConceptImg.src = 'assets/works/' + w.id + '/1.jpg';
   ovConceptImg.alt = w.title + ' 构思';
   ovProcessImg.src = 'assets/works/' + w.id + '/2.jpg';

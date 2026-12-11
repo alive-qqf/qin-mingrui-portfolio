@@ -466,25 +466,6 @@ WORKS.forEach(w => {
   worksGrid.appendChild(card);
 });
 
-// 3D 转盘旋转控制
-let carAngle = 0, carTimer = null;
-function applyCar() { worksGrid.style.transform = 'rotateY(' + carAngle + 'deg)'; }
-function carStep(dir) { carAngle += dir * 90; applyCar(); }
-function startCarAuto() { if (carTimer) return; carTimer = setInterval(() => carStep(1), 4500); }
-function stopCarAuto() { clearInterval(carTimer); carTimer = null; }
-const carPrevBtn = document.getElementById('carPrev');
-const carNextBtn = document.getElementById('carNext');
-if (carPrevBtn) carPrevBtn.addEventListener('click', () => carStep(-1));
-if (carNextBtn) carNextBtn.addEventListener('click', () => carStep(1));
-const carouselEl = document.querySelector('.carousel');
-if (carouselEl) {
-  carouselEl.addEventListener('mouseenter', stopCarAuto);
-  carouselEl.addEventListener('mouseleave', startCarAuto);
-  carouselEl.addEventListener('touchstart', stopCarAuto, { passive: true });
-}
-applyCar();
-startCarAuto();
-
 const workOverlay = document.getElementById('workOverlay');
 const ovNum = document.getElementById('ovNum'), ovTitle = document.getElementById('ovTitle'), ovEn = document.getElementById('ovEn');
 const ovTags = document.getElementById('ovTags');

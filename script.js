@@ -67,8 +67,8 @@ const WORKS = [
 // ============ 场景 ============
 const container = document.getElementById('island');
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xf4ead6);
-scene.fog = new THREE.Fog(0xf4ead6, 40, 120);
+scene.background = new THREE.Color(0xffe9ef);
+scene.fog = new THREE.Fog(0xffe9ef, 40, 120);
 
 const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 500);
 camera.position.set(12, 9, 16);
@@ -133,6 +133,21 @@ function makePoster(x, y, w, h, color) {
 makePoster(2.5, 4.5, 1.2, 1.6, 0xffb7d5);
 makePoster(4.0, 3.8, 1.0, 1.0, 0x9fd4f0);
 makePoster(5.2, 4.9, 0.9, 0.7, 0xffd166);
+makePoster(0.8, 3.4, 0.8, 1.0, 0xb79cff);
+makePoster(6.2, 3.6, 1.0, 1.2, 0x6ec9a8);
+makePoster(-5.2, 4.2, 0.9, 1.1, 0xff9d6e);
+makePoster(-3.6, 3.0, 0.7, 0.9, 0x9fd4f0);
+// 卡通装饰：笑脸、爱心、星星
+const smiley = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 16), mat(0xffd166));
+smiley.position.set(-1.0, 5.9, -6.6); scene.add(smiley);
+const smileEye1 = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), mat(0x22242a));
+smiley.position.set(-1.1, 6.0, -6.5); smileEye1.position.set(-1.1, 6.0, -6.45); scene.add(smileEye1);
+const smileEye2 = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), mat(0x22242a));
+smileEye2.position.set(-0.9, 6.0, -6.45); scene.add(smileEye2);
+const heart = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), mat(0xff6b8a));
+heart.position.set(3.0, 5.9, -6.6); heart.scale.set(1, 0.8, 1); scene.add(heart);
+const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.18), mat(0xffd166));
+star.position.set(4.3, 6.0, -6.6); scene.add(star);
 for (let i = 0; i < 5; i++) {
   const note = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.06), mat(i % 2 ? 0xffe28a : 0xffc0d8));
   note.position.set(-6.2 + i * 0.55, 4.6 - (i % 3) * 0.5, -6.6);
@@ -142,15 +157,15 @@ for (let i = 0; i < 5; i++) {
 // ============ 书桌 + 电脑 + 台灯 ============
 function makeDesk() {
   const g = new THREE.Group();
-  const top = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.15, 1.6), mat(0xc9a06a));
+  const top = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.15, 2.0), mat(0xc9a06a));
   top.position.y = 1.0; top.castShadow = top.receiveShadow = true; g.add(top);
-  [[-1.6, -0.7], [1.6, -0.7], [-1.6, 0.7], [1.6, 0.7]].forEach(([x, z]) => {
+  [[-2.2, -0.9], [2.2, -0.9], [-2.2, 0.9], [2.2, 0.9]].forEach(([x, z]) => {
     const leg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.0, 0.12), mat(0x8a5a3b));
     leg.position.set(x, 0.5, z); g.add(leg);
   });
   return g;
 }
-const desk = makeDesk(); desk.position.set(0, 0, 1.6); scene.add(desk);
+const desk = makeDesk(); desk.position.set(0, 0, -5.2); scene.add(desk);
 
 function makeMonitor() {
   const g = new THREE.Group();
@@ -161,7 +176,7 @@ function makeMonitor() {
   glow.position.set(0, 0.75, 0.05); g.add(glow);
   return g;
 }
-const monitor = makeMonitor(); monitor.position.set(0, 1.08, 1.6); scene.add(monitor);
+const monitor = makeMonitor(); monitor.position.set(0, 1.08, -5.2); scene.add(monitor);
 
 function makeLamp() {
   const g = new THREE.Group();
@@ -170,11 +185,11 @@ function makeLamp() {
   const shade = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.35, 16), mat(0xffd166)); shade.position.y = 1.1; g.add(shade);
   return g;
 }
-const lamp = makeLamp(); lamp.position.set(1.25, 1.08, 1.6); scene.add(lamp);
+const lamp = makeLamp(); lamp.position.set(1.5, 1.08, -5.2); scene.add(lamp);
 const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.25, 16), mat(0xff8fb5));
-mug.position.set(-1.15, 1.2, 1.6); scene.add(mug);
+mug.position.set(-1.5, 1.2, -5.2); scene.add(mug);
 const keyboard = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.05, 0.3), mat(0x333338));
-keyboard.position.set(0.15, 1.08, 1.75); scene.add(keyboard);
+keyboard.position.set(0.15, 1.08, -4.7); scene.add(keyboard);
 
 // ============ 立式钢琴（左墙） ============
 function makePiano() {
@@ -329,6 +344,20 @@ petalGeo.setAttribute('position', new THREE.BufferAttribute(petalPos, 3));
 const petals = new THREE.Points(petalGeo, new THREE.PointsMaterial({ color: 0xffb7d5, size: 0.18, transparent: true, opacity: 0.9 }));
 scene.add(petals);
 
+// 雪花（夜间）
+const snowCount = 200;
+const snowGeo = new THREE.BufferGeometry();
+const snowPos = new Float32Array(snowCount * 3);
+for (let i = 0; i < snowCount; i++) {
+  snowPos[i * 3] = (Math.random() - 0.5) * 20;
+  snowPos[i * 3 + 1] = Math.random() * 12;
+  snowPos[i * 3 + 2] = (Math.random() - 0.5) * 16;
+}
+snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.15, transparent: true, opacity: 0.9 }));
+snow.visible = false;
+scene.add(snow);
+
 // ============ 可点击物品 ============
 function makeBook() {
   const g = new THREE.Group();
@@ -422,10 +451,10 @@ function place(obj, x, y, z, label, modal) {
   clickables.push(obj);
   return obj;
 }
-const book = place(makeBook(), 0.4, 1.1, 1.3, '📖 作品集', 'modalWorks');
+const book = place(makeBook(), 0.4, 1.1, -5.2, '📖 作品集', 'modalWorks');
 const character = place(makeCharacter(), 1.8, 0, -1.2, '👤 关于我', 'modalAbout');
-const paper = place(makePaper(), -1.2, 1.1, 1.5, '📄 简历', 'modalResume');
-const phone = place(makePhone(), 1.0, 1.1, 1.8, '☎️ 联系', 'modalContact');
+const paper = place(makePaper(), -1.2, 1.1, -5.2, '📄 简历', 'modalResume');
+const phone = place(makePhone(), 1.0, 1.1, -5.0, '☎️ 联系', 'modalContact');
 const qiushui = place(makeQiushui(), 4.2, 0, 1.5, '🌿 秋水', null);
 const map = place(makeMap(), -2.6, 1.1, 1.5, '🗺️ 足迹', 'modalFootprint');
 const robot = place(makeRobot(), 3.2, 0, 2.6, '🤖 AI 分身', 'modalChat');
@@ -516,6 +545,9 @@ function openModal(id) { const m = document.getElementById(id); if (m) { m.class
 function closeModal(m) { m.classList.remove('open'); document.body.style.overflow = ''; }
 document.querySelectorAll('.modal').forEach(m => {
   m.querySelectorAll('[data-close]').forEach(c => c.addEventListener('click', () => closeModal(m)));
+});
+document.querySelectorAll('.top-nav a').forEach(a => {
+  a.addEventListener('click', () => { const id = a.dataset.modal; if (id) openModal(id); });
 });
 
 // ============ 足迹（明信片） ============
@@ -694,45 +726,45 @@ function setDayNight(night) {
     hemiLight.intensity = 0.2;
     sunMesh.visible = false; sunGlow.visible = false;
     moon.visible = true; stars.visible = true;
+    snow.visible = true; petals.visible = false;
   } else {
-    scene.background = new THREE.Color(0xf4ead6);
-    scene.fog.color.set(0xf4ead6);
-    sunLight.intensity = 1.7; sunLight.color.set(0xfff0d0);
-    ambientLight.intensity = 0.95; ambientLight.color.set(0xfff2e0);
+    scene.background = new THREE.Color(0xffe9ef);
+    scene.fog.color.set(0xffe9ef);
+    sunLight.intensity = 1.7; sunLight.color.set(0xffe0e0);
+    ambientLight.intensity = 0.95; ambientLight.color.set(0xfff0f4);
     hemiLight.intensity = 0.55;
     sunMesh.visible = true; sunGlow.visible = true;
     moon.visible = false; stars.visible = false;
+    snow.visible = false; petals.visible = true;
   }
   dayNightBtn.textContent = night ? '☀️' : '🌙';
 }
 dayNightBtn.addEventListener('click', () => setDayNight(!isNight));
 
-// ============ 背景音乐（海浪白噪音） ============
+// ============ 背景音乐（可爱卡通音效） ============
 const musicBtn = document.getElementById('musicBtn');
-let audioCtx = null, musicOn = false, musicGain = null;
-function initMusic() {
-  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  const len = audioCtx.sampleRate * 6;
-  const buffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-  const noise = audioCtx.createBufferSource();
-  noise.buffer = buffer; noise.loop = true;
-  const filter = audioCtx.createBiquadFilter();
-  filter.type = 'lowpass'; filter.frequency.value = 320; filter.Q.value = 0.6;
-  musicGain = audioCtx.createGain(); musicGain.gain.value = 0;
-  const lfo = audioCtx.createOscillator(); lfo.frequency.value = 0.1;
-  const lfoGain = audioCtx.createGain(); lfoGain.gain.value = 0.07;
-  lfo.connect(lfoGain); lfoGain.connect(musicGain.gain);
-  noise.connect(filter); filter.connect(musicGain); musicGain.connect(audioCtx.destination);
-  noise.start(); lfo.start();
-}
-musicBtn.addEventListener('click', () => {
+let audioCtx = null, musicOn = false, musicTimer = null;
+function initMusic() { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+function startMusic() {
   if (!audioCtx) initMusic();
+  const notes = [523.25, 587.33, 659.25, 783.99, 880, 783.99, 659.25, 587.33];
+  let idx = 0;
+  musicTimer = setInterval(() => {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.value = notes[idx % notes.length];
+    g.gain.value = 0.07;
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + 0.5);
+    idx++;
+  }, 480);
+}
+function stopMusic() { clearInterval(musicTimer); musicTimer = null; }
+musicBtn.addEventListener('click', () => {
   musicOn = !musicOn;
-  const t = audioCtx.currentTime;
-  musicGain.gain.cancelScheduledValues(t);
-  musicGain.gain.linearRampToValueAtTime(musicOn ? 0.16 : 0, t + 0.8);
+  if (musicOn) startMusic(); else stopMusic();
   musicBtn.textContent = musicOn ? '🔊' : '🔇';
 });
 
@@ -823,6 +855,15 @@ function animate() {
     if (p[i * 3 + 1] < 0) { p[i * 3 + 1] = 9 + Math.random() * 3; p[i * 3] = (Math.random() - 0.5) * 16; p[i * 3 + 2] = (Math.random() - 0.5) * 14; }
   }
   petalGeo.attributes.position.needsUpdate = true;
+
+  // 雪花飘落（夜间）
+  const sp = snowGeo.attributes.position.array;
+  for (let i = 0; i < snowCount; i++) {
+    sp[i * 3 + 1] -= 0.03;
+    sp[i * 3] += Math.sin(t * 0.8 + i) * 0.005;
+    if (sp[i * 3 + 1] < 0) { sp[i * 3 + 1] = 11 + Math.random() * 2; sp[i * 3] = (Math.random() - 0.5) * 20; sp[i * 3 + 2] = (Math.random() - 0.5) * 16; }
+  }
+  snowGeo.attributes.position.needsUpdate = true;
 
   // 对话气泡（每 6 秒换一句）
   const idx = Math.floor(t / 6) % bubbleLines.length;

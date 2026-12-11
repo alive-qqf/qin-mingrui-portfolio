@@ -87,7 +87,7 @@ controls.dampingFactor = 0.06;
 controls.minDistance = 9;
 controls.maxDistance = 40;
 controls.maxPolarAngle = Math.PI * 0.46;
-controls.autoRotate = true;
+controls.autoRotate = false;
 controls.autoRotateSpeed = 0.5;
 
 // 光照（暖色日间）
@@ -781,7 +781,7 @@ function animate() {
     if (ft >= 1) {
       openModal(focusModal);
       focusObj = null; focusModal = null;
-      controls.autoRotate = true;
+      controls.autoRotate = false;
     } else {
       const fpos = new THREE.Vector3();
       focusObj.getWorldPosition(fpos);

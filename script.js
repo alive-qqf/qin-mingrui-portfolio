@@ -123,7 +123,7 @@ function makeWindow() {
   const h = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.08, 0.14), mat(0x8a5a3b)); h.position.z = 0.12; g.add(h);
   return g;
 }
-const win = makeWindow(); win.position.set(-2.5, 4.6, -6.65); scene.add(win);
+const win = makeWindow(); win.position.set(3.3, 4.6, -6.65); scene.add(win);
 
 // 墙面海报 + 便利贴
 function makePoster(x, y, w, h, color) {
@@ -173,7 +173,7 @@ function makeMonitor() {
   const stand = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.5, 0.1), mat(0x44444c)); stand.position.y = 0.3; g.add(stand);
   const screen = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.9, 0.08), mat(0x181820)); screen.position.y = 0.75; g.add(screen);
   const glow = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.8, 0.02), new THREE.MeshStandardMaterial({ color: 0x8fd0e8, emissive: 0x2a6f9e, emissiveIntensity: 0.5 }));
-  glow.position.set(0, 0.75, 0.05); g.add(glow);
+  glow.position.set(0, 0.75, 0.07); g.add(glow);
   return g;
 }
 const monitor = makeMonitor(); monitor.position.set(0, 1.08, -5.2); scene.add(monitor);
@@ -278,9 +278,12 @@ const ball = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), mat(0xff8f3d)
 ball.position.set(1.6, 0.2, 1.8); ball.castShadow = true; scene.add(ball);
 let ballShooting = false, ballStart = 0, ballFrom = new THREE.Vector3(), score = 0;
 
-// ============ 屋顶 ============
-const roof = new THREE.Mesh(new THREE.BoxGeometry(18, 0.4, 15), mat(0xc2453a));
-roof.position.set(0, 7.2, 0); roof.castShadow = true; scene.add(roof);
+// ============ 玻璃三角屋顶（两坡，透明） ============
+const glassMat = new THREE.MeshStandardMaterial({ color: 0xcfe8ff, roughness: 0.08, metalness: 0.15, transparent: true, opacity: 0.32, side: THREE.DoubleSide });
+const roofL = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.15, 15), glassMat);
+roofL.position.set(-4, 7.55, 0); roofL.rotation.z = 0.13; scene.add(roofL);
+const roofR = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.15, 15), glassMat);
+roofR.position.set(4, 7.55, 0); roofR.rotation.z = -0.13; scene.add(roofR);
 
 // ============ 门（后墙，可推开） ============
 const doorHinge = new THREE.Group();
@@ -288,16 +291,16 @@ const doorPanel = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.2, 0.15), mat(0x8a
 doorPanel.position.set(0.6, 1.1, 0); doorPanel.castShadow = true; doorHinge.add(doorPanel);
 const doorKnob = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), mat(0xffd166));
 doorKnob.position.set(1.02, 1.1, 0.1); doorHinge.add(doorKnob);
-doorHinge.position.set(-1.7, 0, -6.85); scene.add(doorHinge);
+doorHinge.position.set(-5.3, 0, -6.85); scene.add(doorHinge);
 let doorOpen = false;
 
 // 圣诞花环（门上）
 const wreath = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.08, 8, 20), mat(0x2f7d3a));
-wreath.position.set(-0.2, 2.4, -6.75); scene.add(wreath);
+wreath.position.set(-5.3, 2.4, -6.75); scene.add(wreath);
 for (let i = 0; i < 5; i++) {
   const a = (i / 5) * Math.PI * 2;
   const berry = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), mat(0xff6b8a));
-  berry.position.set(-0.2 + Math.cos(a) * 0.3, 2.4 + Math.sin(a) * 0.3, -6.7); scene.add(berry);
+  berry.position.set(-5.3 + Math.cos(a) * 0.3, 2.4 + Math.sin(a) * 0.3, -6.7); scene.add(berry);
 }
 
 // ============ 圣诞树 ============
@@ -446,25 +449,18 @@ function makePhone() {
 }
 function makeCharacter() {
   const g = new THREE.Group();
-  const dress = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.85, 14), mat(0xffffff, 0.75));
-  dress.position.y = 0.45; dress.castShadow = true; g.add(dress);
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.45, 12), mat(0xffe8d6));
-  body.position.y = 0.9; g.add(body);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 20), mat(0xffe8d6, 0.7));
-  head.position.y = 1.32; g.add(head);
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 20, 0, Math.PI * 2, 0, Math.PI * 0.52), mat(0x4a3020));
-  hair.position.y = 1.34; g.add(hair);
-  for (let i = 0; i < 9; i++) {
-    const a = (i / 9) * Math.PI * 2;
-    const flower = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), mat(i % 2 ? 0xffb7d5 : 0xffd166));
-    flower.position.set(Math.cos(a) * 0.33, 1.6, Math.sin(a) * 0.33); g.add(flower);
-  }
-  const eyeMat = mat(0x22242a, 0.5);
-  const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), eyeMat); e1.position.set(-0.11, 1.36, 0.28); g.add(e1);
-  const e2 = e1.clone(); e2.position.set(0.11, 1.36, 0.28); g.add(e2);
-  const blush = mat(0xffa0a0, 0.7);
-  const b1 = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), blush); b1.position.set(-0.18, 1.24, 0.27); g.add(b1);
-  const b2 = b1.clone(); b2.position.set(0.18, 1.24, 0.27); g.add(b2);
+  const skin = mat(0xf0c9a0, 0.6);
+  const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.7, 10), mat(0x3f4a5a));
+  legs.position.y = 0.35; g.add(legs);
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.22, 0.55, 12), mat(0xe8e2d8, 0.8));
+  torso.position.y = 0.95; g.add(torso);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 24), skin);
+  head.position.y = 1.4; g.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.21, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.52), mat(0x3a2a1e));
+  hair.position.y = 1.42; g.add(hair);
+  const eyeMat = mat(0x2a2620);
+  const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), eyeMat); e1.position.set(-0.07, 1.43, 0.18); g.add(e1);
+  const e2 = e1.clone(); e2.position.set(0.07, 1.43, 0.18); g.add(e2);
   return g;
 }
 function makeQiushui() {
@@ -521,7 +517,7 @@ const book = place(makeBook(), 0.4, 1.1, -5.2, '📖 作品集', 'modalWorks');
 const character = place(makeCharacter(), 1.8, 0, -1.2, '👤 关于我', 'modalAbout');
 const paper = place(makePaper(), -1.2, 1.1, -5.2, '📄 简历', 'modalResume');
 const phone = place(makePhone(), 1.0, 1.1, -5.0, '☎️ 联系', 'modalContact');
-const qiushui = place(makeQiushui(), 4.2, 0, 1.5, '🌿 秋水', null);
+const qiushui = place(makeQiushui(), 4.2, 0, 1.5, '🌿 秋水', 'modalGame');
 const map = place(makeMap(), -2.6, 1.1, 1.5, '🗺️ 足迹', 'modalFootprint');
 const robot = place(makeRobot(), 3.2, 0, 2.6, '🤖 AI 分身', 'modalChat');
 
@@ -672,6 +668,28 @@ CHAT.forEach(c => {
   chatAsks.appendChild(b);
 });
 addChat('你好呀，我是秋水～有什么想问我的吗？', 'bot');
+
+// ============ 小游戏（戳泡泡） ============
+let gameScore = 0;
+const gameArea = document.getElementById('gameArea');
+const gameScoreEl = document.getElementById('gameScore');
+function startGame() {
+  gameScore = 0; gameScoreEl.textContent = '0';
+  gameArea.innerHTML = '';
+  const colors = ['#ff8fb5', '#9fd4f0', '#ffd166', '#b79cff'];
+  for (let i = 0; i < 20; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    b.style.background = colors[i % 4];
+    b.style.left = (Math.random() * 88 + 4) + '%';
+    b.style.top = (Math.random() * 80 + 5) + '%';
+    b.style.animationDelay = (Math.random() * 2) + 's';
+    b.addEventListener('click', () => { b.remove(); gameScore++; gameScoreEl.textContent = gameScore; if (!gameArea.querySelector('.bubble')) setTimeout(startGame, 600); });
+    gameArea.appendChild(b);
+  }
+}
+document.getElementById('gameReset').addEventListener('click', startGame);
+startGame();
 
 // ============ 作品卡片 + 详情 + 灯箱 ============
 const worksGrid = document.getElementById('worksGrid');

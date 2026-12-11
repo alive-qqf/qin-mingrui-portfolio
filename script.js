@@ -232,6 +232,37 @@ clockFace.rotation.x = Math.PI / 2; clockFace.position.set(0, 5.5, -6.62); scene
 const clockHand = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.3, 0.02), mat(0x22242a));
 clockHand.position.set(0, 5.55, -6.56); scene.add(clockHand);
 
+// ============ 大黄鸭（水边彩蛋） ============
+function makeDuck() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.6, 16, 16), mat(0xffd54a));
+  body.scale.set(1.25, 0.85, 1.5); body.position.y = 0.35; g.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 16), mat(0xffd54a));
+  head.position.set(0, 0.85, 0.75); g.add(head);
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.28, 8), mat(0xff8f3d));
+  beak.rotation.x = Math.PI / 2; beak.position.set(0, 0.8, 1.08); g.add(beak);
+  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), mat(0x22242a));
+  eye.position.set(0.14, 0.9, 0.92); g.add(eye);
+  return g;
+}
+const duck = makeDuck(); duck.position.set(7, -0.02, 7); scene.add(duck);
+const duckRipple = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.06, 8, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 }));
+duckRipple.rotation.x = Math.PI / 2; duckRipple.position.copy(duck.position); duckRipple.visible = false; scene.add(duckRipple);
+let duckRiding = false, duckRideStart = 0;
+
+// ============ 投篮（小游戏） ============
+function makeHoop() {
+  const g = new THREE.Group();
+  const board = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.0, 0.1), mat(0xffffff)); board.position.y = 2.0; g.add(board);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.04, 8, 20), mat(0xff8f3d));
+  rim.rotation.x = Math.PI / 2; rim.position.set(0, 1.5, 0.42); g.add(rim);
+  return g;
+}
+const hoop = makeHoop(); hoop.position.set(6.6, 0, -4.5); scene.add(hoop);
+const ball = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), mat(0xff8f3d));
+ball.position.set(1.6, 0.2, 1.8); ball.castShadow = true; scene.add(ball);
+let ballShooting = false, ballStart = 0, ballFrom = new THREE.Vector3(), score = 0;
+
 // ============ 樱花树（右侧） ============
 function makeSakura() {
   const g = new THREE.Group();
@@ -357,6 +388,26 @@ function makeQiushui() {
   const b2 = b1.clone(); b2.position.set(0.18, 0.98, 0.24); g.add(b2);
   return g;
 }
+function makeMap() {
+  const g = new THREE.Group();
+  const map = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.08, 0.6), mat(0x9fd4f0));
+  map.rotation.y = 0.3; map.castShadow = true; g.add(map);
+  const fold = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.06, 0.58), mat(0xffffff));
+  fold.rotation.y = 0.3; g.add(fold);
+  return g;
+}
+function makeRobot() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.65, 0.45), mat(0x9aa0a8));
+  body.position.y = 0.4; body.castShadow = true; g.add(body);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.35, 0.35), mat(0xb0b6be));
+  head.position.y = 0.95; g.add(head);
+  const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 6), mat(0xffd166));
+  antenna.position.y = 1.25; g.add(antenna);
+  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), mat(0x22242a));
+  eye.position.set(0, 1.0, 0.18); g.add(eye);
+  return g;
+}
 
 const labelContainer = document.getElementById('labels');
 const clickables = [];
@@ -376,6 +427,8 @@ const character = place(makeCharacter(), 1.8, 0, -1.2, '👤 关于我', 'modalA
 const paper = place(makePaper(), -1.2, 1.1, 1.5, '📄 简历', 'modalResume');
 const phone = place(makePhone(), 1.0, 1.1, 1.8, '☎️ 联系', 'modalContact');
 const qiushui = place(makeQiushui(), 4.2, 0, 1.5, '🌿 秋水', null);
+const map = place(makeMap(), -2.6, 1.1, 1.5, '🗺️ 足迹', 'modalFootprint');
+const robot = place(makeRobot(), 3.2, 0, 2.6, '🤖 AI 分身', 'modalChat');
 
 // ============ 对话气泡（角色头顶） ============
 const bubble = document.createElement('div');
@@ -407,6 +460,10 @@ function pick(e) {
   raycaster.setFromCamera(pointer, camera);
   // 钢琴：弹音符
   if (raycaster.intersectObjects([piano], true).length) { playPianoNote(); return; }
+  // 大黄鸭：夜间出海彩蛋
+  if (raycaster.intersectObjects([duck], true).length) { if (isNight && !duckRiding) rideDuck(); return; }
+  // 投篮
+  if (raycaster.intersectObjects([ball], true).length) { shootBall(); return; }
   const hits = raycaster.intersectObjects(clickables, true);
   if (hits.length) {
     let o = hits[0].object;
@@ -444,12 +501,75 @@ function playPianoNote() {
 
 let focusObj = null, focusModal = null, focusStart = 0;
 
+function rideDuck() {
+  duckRiding = true; duckRideStart = performance.now();
+  bubble.textContent = '坐大黄鸭出海啦～';
+}
+function shootBall() {
+  if (ballShooting) return;
+  ballShooting = true; ballStart = performance.now();
+  ballFrom.copy(ball.position);
+}
+
 // ============ 模态框 ============
 function openModal(id) { const m = document.getElementById(id); if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; } }
 function closeModal(m) { m.classList.remove('open'); document.body.style.overflow = ''; }
 document.querySelectorAll('.modal').forEach(m => {
   m.querySelectorAll('[data-close]').forEach(c => c.addEventListener('click', () => closeModal(m)));
 });
+
+// ============ 足迹（明信片） ============
+const POSTCARDS = [
+  { city: '大理', desc: '苍山洱海，风花雪月，一路向南。', coord: '25.6°N · 100.2°E', color: 'linear-gradient(135deg,#4fb3e0,#8fd0ea)' },
+  { city: '北京', desc: '故宫红墙，胡同烟火气。', coord: '39.9°N · 116.4°E', color: 'linear-gradient(135deg,#c2453a,#ff9d6e)' },
+  { city: '澳门', desc: '中西交汇，街巷里的旧时光。', coord: '22.2°N · 113.5°E', color: 'linear-gradient(135deg,#8a7bd8,#6ec9a8)' }
+];
+const postcardsEl = document.getElementById('postcards');
+const pcImage = document.getElementById('pcImage');
+const pcTitle = document.getElementById('pcTitle');
+const pcDesc = document.getElementById('pcDesc');
+const pcCoord = document.getElementById('pcCoord');
+function showPostcard(i) {
+  const p = POSTCARDS[i];
+  pcImage.style.background = p.color;
+  pcTitle.textContent = p.city;
+  pcDesc.textContent = p.desc;
+  pcCoord.textContent = p.coord;
+  document.querySelectorAll('.postcard-btn').forEach(b => b.classList.toggle('active', +b.dataset.i === i));
+}
+POSTCARDS.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.className = 'postcard-btn' + (i === 0 ? ' active' : '');
+  b.dataset.i = i; b.textContent = p.city;
+  b.addEventListener('click', () => showPostcard(i));
+  postcardsEl.appendChild(b);
+});
+showPostcard(0);
+
+// ============ AI 分身（聊天） ============
+const CHAT = [
+  { q: '你是谁呀？', a: '我是秋水的 AI 分身～她把我放在这个工作台里，陪你逛逛她的作品。' },
+  { q: '你的设计理念？', a: '让「技术 · 艺术 · 文化」融为一体，用数字技术承载传统工艺。' },
+  { q: '最满意的作品？', a: '每一件都很用心，不过扎染最能代表她的「非遗蓝染当代转译」方向～' },
+  { q: '怎么联系她？', a: '点房间里的「☎️ 联系」，或发邮件到 1448750435@qq.com～' }
+];
+const chatBox = document.getElementById('chatBox');
+const chatAsks = document.getElementById('chatAsks');
+function addChat(text, who) {
+  const d = document.createElement('div');
+  d.className = 'chat-msg ' + who;
+  d.textContent = text;
+  chatBox.appendChild(d);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+CHAT.forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'ask-btn';
+  b.textContent = c.q;
+  b.addEventListener('click', () => { addChat(c.q, 'user'); setTimeout(() => addChat(c.a, 'bot'), 400); });
+  chatAsks.appendChild(b);
+});
+addChat('你好呀，我是秋水～有什么想问我的吗？', 'bot');
 
 // ============ 作品卡片 + 详情 + 灯箱 ============
 const worksGrid = document.getElementById('worksGrid');
@@ -622,6 +742,38 @@ const labelWorld = new THREE.Vector3();
 function animate() {
   const t = clock.getElapsedTime();
   controls.update();
+
+  // 大黄鸭出海动画
+  if (duckRiding) {
+    const dd = (performance.now() - duckRideStart) / 4200;
+    if (dd >= 1) { duckRiding = false; duck.position.set(7, -0.02, 7); duckRipple.visible = false; }
+    else {
+      duck.position.x = 7 + dd * 6; duck.position.z = 7 + dd * 8;
+      duck.position.y = -0.02 + Math.sin(dd * 10) * 0.08;
+      duck.rotation.y = dd * 2;
+      duckRipple.visible = true; duckRipple.position.copy(duck.position); duckRipple.position.y = -0.05;
+      duckRipple.scale.setScalar(1 + dd * 4); duckRipple.material.opacity = 0.7 * (1 - dd);
+    }
+  } else {
+    duck.position.y = -0.02 + Math.sin(t * 1.5) * 0.06;
+    duck.rotation.y = Math.sin(t * 0.5) * 0.2;
+  }
+
+  // 投篮动画
+  if (ballShooting) {
+    const bd = (performance.now() - ballStart) / 1100;
+    if (bd >= 1) {
+      ballShooting = false; score++;
+      bubble.textContent = '好球！🏀 +1（得分 ' + score + '）';
+      ball.position.set(1.6, 0.2, 1.8);
+    } else {
+      const target = new THREE.Vector3(6.6, 1.6, -4.5);
+      ball.position.lerpVectors(ballFrom, target, bd);
+      ball.position.y += Math.sin(bd * Math.PI) * 2.3;
+    }
+  } else {
+    ball.rotation.x += 0.02;
+  }
 
   // 点击聚焦（镜头平滑靠近）
   if (focusObj) {

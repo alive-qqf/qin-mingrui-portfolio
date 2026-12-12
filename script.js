@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 // ============ 作品数据 ============
 const WORKS = [
-  { id: 'statue', num: '01', title: '静态石膏像', en: 'PLASTER STUDY', count: 9,
+  { id: 'statue', num: '01', title: '静态石膏像', en: 'PLASTER STUDY', count: 6, conceptImg: 1, processImg: 2,
     tags: ['石膏雕塑', '减材造型', '三视图', '手工打磨'],
     concept: '以自然流动形态为灵感，把云气、水纹与生物的曲线转化为抽象有机体量。先在方格纸上绘制正、侧、俯三视图并标注尺寸，确定体块穿插、孔洞与悬挑关系；追求各个角度都有连续的动势轮廓，以圆润实体与通透负形的对比营造轻盈感。',
     steps: [
@@ -14,8 +14,16 @@ const WORKS = [
       { t: '重心与稳定性检查', d: '对照草图检查重心与稳定性。' }
     ],
     summary: '从二维三视图到三维实体，理解了比例、体积、负空间与重心的关系。石膏减材不可逆，必须「先整体、后局部、留余量」。成品线条流畅、孔洞通透，较好表达了抽象雕塑的空间动势；不足是局部连接偏薄、底面积偏小，后续可加固底座、细化转折。',
-    takeaway: '先整体 · 后局部 · 留余量' },
-  { id: 'spoon', num: '02', title: '木之形', en: 'The Form of Wood', count: 10,
+    takeaway: '先整体 · 后局部 · 留余量',
+    images: [
+      { t: '设计图稿', cat: '设计图稿' },
+      { t: '制作过程', cat: '制作过程' },
+      { t: '雕刻完善', cat: '制作过程' },
+      { t: '打磨完善', cat: '制作过程' },
+      { t: '最终效果', cat: '成品展示' },
+      { t: '最终效果（二）', cat: '成品展示' }
+    ] },
+  { id: 'spoon', num: '02', title: '木之形', en: 'The Form of Wood', count: 7, conceptImg: 1, processImg: 2,
     tags: ['木工', '手工雕刻', '镂空', '系列设计'],
     concept: '以「实用器物＋自然纹饰」为核心，做两把系列木勺：一把取叶与果实的形态，一把取飞鸟与卷草的缠绕姿态。勺柄纹样顺势延伸为勺颈与勺碗，让功能曲线与装饰线条合为一体；深色木料则突出纹理与雕刻层次。',
     steps: [
@@ -27,8 +35,17 @@ const WORKS = [
       { t: '打磨与上油养护', d: '由粗到细顺木纹打磨、边角倒圆，最后上油或蜡养护。' }
     ],
     summary: '完整经历了选料、转印、锯切、凿刻、挖勺、镂空、打磨与表面处理。镂空和勺碗最考验力度控制，过薄易裂、过厚失巧。成品兼具实用与观赏，「叶」与「鸟」两种纹样形成系列呼应；下次可让勺碗更轻薄均匀，握柄更贴合手形。',
-    takeaway: '观察自然 · 理解材料 · 以手塑形' },
-  { id: 'dye', num: '03', title: '扎染', en: 'INDIGO TIE-DYE', count: 31,
+    takeaway: '观察自然 · 理解材料 · 以手塑形',
+    images: [
+      { t: '设计图稿', cat: '设计图稿' },
+      { t: '制作过程', cat: '制作过程' },
+      { t: '制作过程（二）', cat: '制作过程' },
+      { t: '最终效果', cat: '成品展示' },
+      { t: '最终效果（二）', cat: '成品展示' },
+      { t: '最终效果（三）', cat: '成品展示' },
+      { t: '最终效果（四）', cat: '成品展示' }
+    ] },
+  { id: 'dye', num: '03', title: '扎染', en: 'INDIGO TIE-DYE', count: 26, conceptImg: 1, processImg: 5,
     tags: ['蓝染', '扎结', '防染', '植物染料'],
     concept: '以蓝白防染为语言，围绕花卉、曼陀罗、蝴蝶与放射纹样展开。通过折叠、卷绕、缝扎获得不同留白：中心对称的花朵、放射状圆盘、条纹与不规则冰裂纹。作品既有装裱布面，也延伸到包袋等日常物品，强调手工的偶然性与唯一性。',
     steps: [
@@ -39,8 +56,36 @@ const WORKS = [
       { t: '装裱或缝制', d: '最后挑选纹样清晰的布片装裱或缝制成包袋。' }
     ],
     summary: '扎染的关键是「扎决定形、染决定层次」，扎结松紧、折叠方式与浸染次数共同影响最终效果，不确定性既是魅力也是难点。细线花卉需要更精细的防染控制；从布片到应用品，体会到图案设计向生活器物延展的可能。',
-    takeaway: '扎决定形 · 染决定层次' },
-  { id: 'poster', num: '04', title: '商业海报设计', en: 'POSTER', count: 8,
+    takeaway: '扎决定形 · 染决定层次',
+    images: [
+      { t: '扎染图稿', cat: '设计图稿' },
+      { t: '蜡染稿', cat: '设计图稿' },
+      { t: '缝制过程', cat: '制作过程' },
+      { t: '缝制过程（二）', cat: '制作过程' },
+      { t: '染色过程', cat: '制作过程' },
+      { t: '染色过程（二）', cat: '制作过程' },
+      { t: '蜡染过程', cat: '制作过程' },
+      { t: '染色晾干', cat: '制作过程' },
+      { t: '扎染过程', cat: '制作过程' },
+      { t: '扎染效果', cat: '成品展示' },
+      { t: '扎染效果（二）', cat: '成品展示' },
+      { t: '扎染肌理', cat: '成品展示' },
+      { t: '扎染肌理（二）', cat: '成品展示' },
+      { t: '扎染服饰', cat: '成品展示' },
+      { t: '成品展示', cat: '成品展示' },
+      { t: '包袋', cat: '成品展示' },
+      { t: '包袋（二）', cat: '成品展示' },
+      { t: '包袋（三）', cat: '成品展示' },
+      { t: '日常发饰', cat: '成品展示' },
+      { t: '生活用品', cat: '成品展示' },
+      { t: '日用品', cat: '成品展示' },
+      { t: '日用装饰品', cat: '成品展示' },
+      { t: '灯', cat: '成品展示' },
+      { t: '灯具展示', cat: '成品展示' },
+      { t: '灯效果', cat: '成品展示' },
+      { t: '灯效果（二）', cat: '成品展示' }
+    ] },
+  { id: 'poster', num: '04', title: '商业海报设计', en: 'POSTER', count: 8, conceptImg: 1, processImg: 2,
     tags: ['Photoshop', '品牌视觉', '竖版海报', '节庆设计'],
     concept: '为酒店餐饮与节庆活动设计八张竖版海报，涵盖尾牙宴、西南火锅、面包盲盒、婚礼秀、端午、新年礼盒、跨年自助与女神节。统一在顶部放置品牌标识，以主题决定色调：暖金用于宴席与年礼，灰蓝配黄用于火锅，薄绿用于婚礼，青绿水墨用于端午，朱红剪纸用于跨年，粉色用于女神节；信息层级为「主题—价格／日期—地点—二维码」。',
     steps: [
@@ -53,14 +98,14 @@ const WORKS = [
     summary: '这一组练习了品牌统一与主题差异化之间的平衡：同一标识与版式骨架保证识别度，色彩与图形让每张海报各具情境。海报首先是信息传达，其次才是审美；部分画面文字信息偏密，手机上可进一步压缩副文案、突出主标题与行动指令。',
     takeaway: '传达为先 · 审美为后',
     posters: [
+      { title: '尾牙欢聚 · 悦享佳时', en: 'YEAR-END BANQUET', cat: '酒店宴会', desc: '通过宴会场景摄影、香槟金色调与清晰的信息层级传递高端宴会体验。' },
+      { title: '西南风情 · 特色火锅', en: 'SOUTHWEST HOT POT', cat: '餐饮推广', desc: '以深蓝背景衬托食材摄影，搭配手绘锅具线稿与金色文字形成视觉对比。' },
+      { title: '麦香本味 · 面包盲盒', en: 'BREAD BLIND BOX', cat: '餐饮推广', desc: '以暖棕色摄影背景、面包特写和醒目的价格信息突出产品的香气与购买吸引力。' },
       { title: '希遇 · 婚礼秀', en: 'WEDDING SHOW', cat: '活动主视觉', desc: '以羽毛般的柔和肌理与流动的绿色笔触营造浪漫、轻盈的婚礼氛围。' },
-      { title: '端午节主题海报', en: 'RICE DUMPLING FESTIVAL', cat: '节日主题', desc: '以水墨浪潮与龙舟剪影建立节日联想，传统文化元素与现代留白相结合。' },
-      { title: '天马跃步 · 祥瑞叩门', en: 'GIFT BOXES', cat: '节庆礼盒', desc: '以高饱和中国红、金色纹样与礼盒产品摄影强化节庆仪式感和礼赠属性。' },
-      { title: '以梦为马 · 不负韶华', en: 'NEW YEAR BANQUET', cat: '节日活动', desc: '将传统纹样、红色骏马插画与复古纸感结合，塑造具有文化气质的新年视觉。' },
-      { title: '自成光芒 · 璀璨如她', en: 'WOMEN\u2019S DAY', cat: '节日营销', desc: '以女性侧影、柔粉渐变和产品静物构建温柔而精致的女性节日氛围。' },
-      { title: '尾牙欢聚 · 悦享佳时', en: 'BANQUET', cat: '酒店宴会', desc: '通过宴会场景摄影、香槟金色调与清晰的信息层级传递高端宴会体验。' },
-      { title: '西南风情 · 特色火锅', en: 'SPECIALTY HOT POTS', cat: '餐饮推广', desc: '以深蓝背景衬托食材摄影，搭配手绘锅具线稿与金色文字形成视觉对比。' },
-      { title: '麦香本味 · 面包盲盒', en: 'BREAD BLIND BOX', cat: '餐饮推广', desc: '以暖棕色摄影背景、面包特写和醒目的价格信息突出产品的香气与购买吸引力。' }
+      { title: '端午节主题海报', en: 'DRAGON BOAT FESTIVAL', cat: '节日主题', desc: '以水墨浪潮与龙舟剪影建立节日联想，传统文化元素与现代留白相结合。' },
+      { title: '天马跃步 · 祥瑞叩门', en: 'NEW YEAR GIFT BOX', cat: '节庆礼盒', desc: '以高饱和中国红、金色纹样与礼盒产品摄影强化节庆仪式感和礼赠属性。' },
+      { title: '以梦为马 · 不负韶华', en: 'CHASE YOUR DREAM', cat: '节日活动', desc: '将传统纹样、红色骏马插画与复古纸感结合，塑造具有文化气质的新年视觉。' },
+      { title: '自成光芒 · 璀璨如她', en: 'SHINE LIKE HER', cat: '节日营销', desc: '以女性侧影、柔粉渐变和产品静物构建温柔而精致的女性节日氛围。' }
     ] }
 ];
 
@@ -193,6 +238,19 @@ const floor = new THREE.Mesh(new THREE.BoxGeometry(16, 0.5, 14), new THREE.MeshS
 floor.position.y = -0.25; floor.receiveShadow = true; scene.add(floor);
 const backWall = new THREE.Mesh(new THREE.BoxGeometry(16, 7, 0.6), mat(0xf7edde));
 backWall.position.set(0, 3.5, -7); backWall.receiveShadow = true; scene.add(backWall);
+// 山墙（填补墙顶与屋顶之间的人字形镂空）
+{
+  const gableShape = new THREE.Shape();
+  gableShape.moveTo(-8, 7);
+  gableShape.lineTo(0, 7.9);
+  gableShape.lineTo(8, 7);
+  gableShape.closePath();
+  const gableGeo = new THREE.ShapeGeometry(gableShape);
+  const gableMat = new THREE.MeshStandardMaterial({ color: 0xf7edde, roughness: 0.9, side: THREE.DoubleSide });
+  const gable = new THREE.Mesh(gableGeo, gableMat);
+  gable.position.z = -6.7;
+  scene.add(gable);
+}
 const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.6, 7, 14), mat(0xf2e6d2));
 leftWall.position.set(-8, 3.5, 0); leftWall.receiveShadow = true; scene.add(leftWall);
 
@@ -214,29 +272,26 @@ function baseboard(len, x, z, rotY) {
 baseboard(15.6, 0, -6.66);
 baseboard(13.8, -7.66, 0, Math.PI / 2);
 
-// 木梁（顶部装饰，不遮挡视线）
-function beam(len, x, z, axis) {
-  const b = new THREE.Mesh(new THREE.BoxGeometry(axis === 'x' ? len : 0.18, 0.22, axis === 'z' ? len : 0.18), mat(0xc9a06a));
-  b.position.set(x, 6.9, z); scene.add(b);
-}
-beam(16, 0, -3.5, 'x');
-beam(16, 0, 3.5, 'x');
-beam(14, -3.5, 0, 'z');
-beam(14, 3.5, 0, 'z');
-
-// 窗帘（窗户两侧）
-function curtain(side) {
+// 粉色窗帘（窗户两侧垂坠布幔）
+function curtain() {
   const g = new THREE.Group();
-  const panel = new THREE.Mesh(new THREE.BoxGeometry(0.55, 3.4, 0.1), new THREE.MeshStandardMaterial({ color: 0xffd6e8, roughness: 0.92 }));
-  panel.position.y = 1.7; g.add(panel);
-  for (let i = 0; i < 4; i++) {
-    const fold = new THREE.Mesh(new THREE.BoxGeometry(0.08, 3.2, 0.12), mat(0xffbcd2));
-    fold.position.set(side * (-0.16 + i * 0.1), 0, 0.01); g.add(fold);
+  const clothMat = new THREE.MeshStandardMaterial({ color: 0xffc4d8, roughness: 0.9 });
+  const clothMat2 = mat(0xffb0cc);
+  // 主布幔
+  const panel = new THREE.Mesh(new THREE.BoxGeometry(0.5, 2.4, 0.12), clothMat);
+  panel.position.y = 1.2; g.add(panel);
+  // 褶皱（竖条）
+  for (let i = 0; i < 3; i++) {
+    const fold = new THREE.Mesh(new THREE.BoxGeometry(0.09, 2.3, 0.15), clothMat2);
+    fold.position.set((i - 1) * 0.15, 0, 0.02); g.add(fold);
   }
+  // 顶部帷幔
+  const valance = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.16, 0.16), clothMat2);
+  valance.position.y = 2.5; g.add(valance);
   return g;
 }
-const curtainL = curtain(-1); curtainL.position.set(1.75, 4.95, -6.6); scene.add(curtainL);
-const curtainR = curtain(1); curtainR.position.set(4.85, 4.95, -6.6); scene.add(curtainR);
+const curtainL = curtain(); curtainL.position.set(2.1, 3.5, -6.6); scene.add(curtainL);
+const curtainR = curtain(); curtainR.position.set(4.5, 3.5, -6.6); scene.add(curtainR);
 
 // 壁灯
 function wallLamp(x) {
@@ -515,12 +570,15 @@ const ball = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), mat(0xff8f3d)
 ball.position.set(1.6, 0.2, 1.8); ball.castShadow = true; scene.add(ball);
 let ballShooting = false, ballStart = 0, ballFrom = new THREE.Vector3(), score = 0;
 
-// ============ 玻璃三角屋顶（两坡，透明） ============
+// ============ 玻璃屋顶（人字形两坡，不交叉） ============
 const glassMat = new THREE.MeshStandardMaterial({ color: 0xcfe8ff, roughness: 0.08, metalness: 0.15, transparent: true, opacity: 0.32, side: THREE.DoubleSide });
-const roofL = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.15, 15), glassMat);
-roofL.position.set(-4, 7.55, 0); roofL.rotation.z = 0.13; scene.add(roofL);
-const roofR = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.15, 15), glassMat);
-roofR.position.set(4, 7.55, 0); roofR.rotation.z = -0.13; scene.add(roofR);
+const roofL = new THREE.Mesh(new THREE.BoxGeometry(8.04, 0.15, 15), glassMat);
+roofL.position.set(-4, 7.4, 0); roofL.rotation.z = 0.1; scene.add(roofL);
+const roofR = new THREE.Mesh(new THREE.BoxGeometry(8.04, 0.15, 15), glassMat);
+roofR.position.set(4, 7.4, 0); roofR.rotation.z = -0.1; scene.add(roofR);
+// 屋脊（盖住两坡相接处）
+const roofRidge = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.22, 15), mat(0xc9a06a));
+roofRidge.position.set(0, 7.8, 0); scene.add(roofRidge);
 
 // ============ 门（后墙，可推开） ============
 const doorHinge = new THREE.Group();
@@ -864,6 +922,66 @@ const qiushui = place(makeQiushui(), 4.2, 0, 1.5, '🌿 秋水', 'modalGame');
 const map = place(makeMap(), -2.6, 1.1, 1.5, '🗺️ 足迹', 'modalFootprint');
 const robot = place(makeRobot(), 3.2, 0, 2.6, '🤖 AI 分身', 'modalChat');
 
+// ============ 动态小猫小狗 ============
+function makeCat() {
+  const g = new THREE.Group();
+  const fur = mat(0xf2a65e);
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.4, 20, 20), fur);
+  body.scale.set(1.15, 1, 0.9); body.position.y = 0.42; body.castShadow = true; g.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.3, 20, 20), fur);
+  head.position.set(0, 0.85, 0.1); g.add(head);
+  const earL = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.22, 4), fur); earL.position.set(-0.18, 1.12, 0.1); earL.rotation.z = 0.15; g.add(earL);
+  const earR = earL.clone(); earR.position.x = 0.18; earR.rotation.z = -0.15; g.add(earR);
+  const eyeMat = mat(0x22242a);
+  const eL = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), eyeMat); eL.position.set(-0.1, 0.88, 0.34); g.add(eL);
+  const eR = eL.clone(); eR.position.x = 0.1; g.add(eR);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), mat(0xff7b8a)); nose.position.set(0, 0.8, 0.36); g.add(nose);
+  for (let s of [-1, 1]) {
+    for (let k of [-1, 1]) {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.32, 4), mat(0xffffff));
+      w.rotation.z = Math.PI / 2; w.position.set(s * 0.14, 0.8, 0.32 + k * 0.05); w.rotation.y = s * k * 0.4; g.add(w);
+    }
+  }
+  const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.3, 10), fur); legL.position.set(-0.16, 0.15, 0.15); g.add(legL);
+  const legR = legL.clone(); legR.position.x = 0.16; g.add(legR);
+  const tail = new THREE.Group();
+  tail.position.set(0, 0.5, -0.42);
+  for (let i = 0; i < 4; i++) {
+    const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.06 - i * 0.008, 0.06 - i * 0.008, 0.16, 8), fur);
+    seg.position.y = i * 0.14; seg.rotation.z = 0.5 - i * 0.12; tail.add(seg);
+  }
+  g.add(tail);
+  g.userData.tail = tail;
+  return g;
+}
+function makeDog() {
+  const g = new THREE.Group();
+  const fur = mat(0xd9a05e);
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 20), fur);
+  body.scale.set(1.3, 0.95, 1); body.position.y = 0.45; body.castShadow = true; g.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 20), fur);
+  head.position.set(0, 0.95, 0.38); g.add(head);
+  const earL = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 12), mat(0xb57b3e)); earL.position.set(-0.28, 1.02, 0.32); earL.scale.set(0.7, 1.6, 0.6); g.add(earL);
+  const earR = earL.clone(); earR.position.x = 0.28; g.add(earR);
+  const eyeMat = mat(0x22242a);
+  const eL = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), eyeMat); eL.position.set(-0.12, 1.0, 0.66); g.add(eL);
+  const eR = eL.clone(); eR.position.x = 0.12; g.add(eR);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 10), mat(0x3a2a1e)); nose.position.set(0, 0.9, 0.72); g.add(nose);
+  const tongue = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 0.03), mat(0xff8fa0)); tongue.position.set(0, 0.78, 0.7); g.add(tongue);
+  [[-0.2, 0.3], [0.2, 0.3], [-0.2, -0.3], [0.2, -0.3]].forEach(([x, z]) => {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.32, 10), fur); leg.position.set(x, 0.16, z); g.add(leg);
+  });
+  const tail = new THREE.Group();
+  tail.position.set(0, 0.55, -0.5);
+  const tailSeg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.05, 0.34, 8), fur);
+  tailSeg.position.y = 0.15; tail.add(tailSeg);
+  g.add(tail);
+  g.userData.tail = tail;
+  return g;
+}
+const cat = makeCat(); cat.position.set(-1.2, 0, 2.8); cat.rotation.y = 0.6; scene.add(cat);
+const dog = makeDog(); dog.position.set(4.6, 0, 4.6); dog.rotation.y = -0.5; scene.add(dog);
+
 // ============ 对话气泡（角色头顶） ============
 const bubble = document.createElement('div');
 bubble.className = 'speech-bubble';
@@ -886,7 +1004,7 @@ renderer.domElement.addEventListener('pointermove', e => {
   pointer.y = -(e.clientY / innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
   const hits = raycaster.intersectObjects(clickables, true);
-  renderer.domElement.style.cursor = hits.length ? 'pointer' : 'var(--cursor-blossom)';
+  renderer.domElement.style.cursor = hits.length ? 'pointer' : 'var(--cursor-tree)';
 });
 function pick(e) {
   pointer.x = (e.clientX / innerWidth) * 2 - 1;
@@ -1153,15 +1271,130 @@ gameResetBtn.addEventListener('click', () => switchGame(currentGame));
 switchGame('bubble');
 
 // ============ 作品卡片 + 详情 + 灯箱 ============
+// 为每个作品生成主题相关的卡通封面（程序化绘制）
+function makeCover(id) {
+  const W = 800, H = 600;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+
+  if (id === 'statue') {
+    // 静态石膏像：暖灰背景 + 抽象石膏雕塑
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#f3efe7'); g.addColorStop(1, '#e3d9c6');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // 背景圆点
+    ctx.fillStyle = 'rgba(255,255,255,.5)';
+    for (let i = 0; i < 26; i++) { ctx.beginPath(); ctx.arc(Math.random() * W, Math.random() * H, 2 + Math.random() * 6, 0, 7); ctx.fill(); }
+    // 石膏雕塑主体（抽象有机体量）
+    ctx.save();
+    ctx.shadowColor = 'rgba(90,70,40,.28)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 16;
+    const body = ctx.createLinearGradient(W / 2 - 120, H / 2 - 180, W / 2 + 120, H / 2 + 180);
+    body.addColorStop(0, '#ffffff'); body.addColorStop(1, '#d9d2c5');
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 150, H / 2 + 170);
+    ctx.bezierCurveTo(W / 2 - 190, H / 2 + 20, W / 2 - 150, H / 2 - 150, W / 2 - 60, H / 2 - 170);
+    ctx.bezierCurveTo(W / 2 - 20, H / 2 - 210, W / 2 + 80, H / 2 - 170, W / 2 + 130, H / 2 - 60);
+    ctx.bezierCurveTo(W / 2 + 170, H / 2 + 20, W / 2 + 150, H / 2 + 150, W / 2 + 90, H / 2 + 175);
+    ctx.closePath(); ctx.fill();
+    // 孔洞
+    ctx.fillStyle = 'rgba(120,100,75,.55)';
+    ctx.beginPath(); ctx.ellipse(W / 2 - 40, H / 2 - 20, 42, 30, 0.4, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(W / 2 + 70, H / 2 + 60, 30, 40, -0.3, 0, 7); ctx.fill();
+    ctx.restore();
+    // 台面
+    ctx.fillStyle = '#c9bda8'; ctx.fillRect(W / 2 - 210, H / 2 + 175, 420, 14);
+  } else if (id === 'spoon') {
+    // 木之形：木色背景 + 手工木勺
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#f7ecda'); g.addColorStop(1, '#e7cdA4');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(180,120,60,.18)';
+    for (let i = 0; i < 20; i++) { ctx.beginPath(); ctx.arc(Math.random() * W, Math.random() * H, 3 + Math.random() * 8, 0, 7); ctx.fill(); }
+    ctx.save();
+    ctx.shadowColor = 'rgba(120,75,35,.35)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 14;
+    // 木勺柄（曲线）
+    const wood = ctx.createLinearGradient(W / 2, 0, W / 2, H);
+    wood.addColorStop(0, '#c9965f'); wood.addColorStop(1, '#9a6b3c');
+    ctx.strokeStyle = wood; ctx.lineCap = 'round'; ctx.lineWidth = 64;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 + 30, 130);
+    ctx.bezierCurveTo(W / 2 + 80, 240, W / 2 - 60, 300, W / 2 - 10, 400);
+    ctx.stroke();
+    // 勺头
+    ctx.fillStyle = wood;
+    ctx.beginPath(); ctx.ellipse(W / 2 - 30, 480, 105, 120, 0.35, 0, 7); ctx.fill();
+    ctx.restore();
+    // 木纹
+    ctx.strokeStyle = 'rgba(120,75,35,.3)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 20, 400); ctx.bezierCurveTo(W / 2 - 40, 460, W / 2 - 60, 500, W / 2 - 70, 540); ctx.stroke();
+  } else if (id === 'dye') {
+    // 扎染：蓝白背景 + 扎染纹样
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#2a6aa8'); g.addColorStop(1, '#174a7a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // 扎染同心圆纹样
+    ctx.save(); ctx.translate(W / 2, H / 2);
+    for (let r = 260; r > 0; r -= 34) {
+      ctx.strokeStyle = r % 68 === 0 ? '#ffffff' : 'rgba(255,255,255,.85)';
+      ctx.lineWidth = 12;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke();
+    }
+    // 放射状褶皱
+    ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 6;
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * 60, Math.sin(a) * 60); ctx.lineTo(Math.cos(a) * 270, Math.sin(a) * 270); ctx.stroke();
+    }
+    ctx.restore();
+  } else {
+    // 商业海报设计：粉彩背景 + 海报卡片
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#ffe3ec'); g.addColorStop(1, '#ffc8d8');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.6)';
+    for (let i = 0; i < 22; i++) { ctx.beginPath(); ctx.arc(Math.random() * W, Math.random() * H, 2 + Math.random() * 7, 0, 7); ctx.fill(); }
+    ctx.save();
+    ctx.shadowColor = 'rgba(180,60,100,.3)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 16;
+    // 斜放的海报卡片
+    ctx.translate(W / 2, H / 2); ctx.rotate(-0.08);
+    ctx.fillStyle = '#fff'; ctx.fillRect(-130, -180, 260, 360);
+    // 海报内容：色块
+    ctx.fillStyle = '#ff8fb5'; ctx.fillRect(-130, -180, 260, 90);
+    ctx.fillStyle = '#9fd4f0'; ctx.fillRect(-130, -70, 120, 120);
+    ctx.fillStyle = '#ffd166'; ctx.fillRect(10, -70, 120, 120);
+    ctx.fillStyle = '#173f5f'; ctx.fillRect(-130, 70, 260, 14);
+    ctx.fillRect(-130, 96, 180, 10); ctx.fillRect(-130, 114, 140, 10);
+    ctx.fillStyle = '#ff6b8a'; ctx.fillRect(-130, 150, 90, 26);
+    ctx.restore();
+  }
+  return c.toDataURL('image/png');
+}
+
 const worksGrid = document.getElementById('worksGrid');
 WORKS.forEach(w => {
   const card = document.createElement('a');
   card.className = 'work-cat-card'; card.href = '#';
-  card.innerHTML = '<img src="assets/works/' + w.id + '/1.jpg" alt="' + w.title + '" loading="lazy">' +
+  card.innerHTML = '<img src="' + makeCover(w.id) + '" alt="' + w.title + '">' +
     '<div class="cat-cover"><span class="cat-num">' + w.num + '</span><h3>' + w.title + '</h3><small>' + w.en + ' · ' + w.count + ' 张</small></div>';
   card.addEventListener('click', e => { e.preventDefault(); openWork(w); });
   worksGrid.appendChild(card);
 });
+
+// 鼠标滚轮横向翻页（作品集卡片轮播）
+let wheelLock = false;
+worksGrid.addEventListener('wheel', e => {
+  const maxScroll = worksGrid.scrollWidth - worksGrid.clientWidth;
+  if (maxScroll <= 0) return;
+  e.preventDefault();
+  if (wheelLock) return;
+  wheelLock = true;
+  const dir = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  const step = worksGrid.querySelector('.work-cat-card').offsetWidth + 18;
+  worksGrid.scrollBy({ left: (dir > 0 ? 1 : -1) * step, behavior: 'smooth' });
+  setTimeout(() => { wheelLock = false; }, 500);
+}, { passive: false });
 
 const workOverlay = document.getElementById('workOverlay');
 const ovNum = document.getElementById('ovNum'), ovTitle = document.getElementById('ovTitle'), ovEn = document.getElementById('ovEn');
@@ -1182,6 +1415,25 @@ function renderPosters(posters, cat) {
     card.innerHTML = '<div class="pc-img"><img src="assets/works/poster/' + imgNum + '.jpg" alt="' + p.title + '" loading="lazy"></div><div class="pc-meta"><h3>' + p.title + '</h3><p>' + p.en + '</p><span>' + p.cat + '</span></div>';
     card.addEventListener('click', () => openLb('assets/works/poster/' + imgNum + '.jpg', p.title, p.title + ' / ' + p.en + ' · ' + p.desc));
     posterGallery.appendChild(card);
+  });
+}
+function renderWorkGallery(w, cat) {
+  ovGallery.innerHTML = '';
+  const images = w.images || [];
+  images.forEach((info, i) => {
+    if (cat && cat !== '全部作品' && info.cat !== cat) return;
+    const n = i + 1;
+    const wrap = document.createElement('div');
+    wrap.className = 'gallery-wrap';
+    const img = document.createElement('img');
+    img.src = 'assets/works/' + w.id + '/' + n + '.jpg';
+    img.alt = w.title + ' - ' + info.t; img.loading = 'lazy';
+    img.addEventListener('click', () => openLb(img.src, info.t, w.title + ' · ' + info.t));
+    wrap.appendChild(img);
+    const tag = document.createElement('span');
+    tag.className = 'gallery-tag'; tag.textContent = info.t;
+    wrap.appendChild(tag);
+    ovGallery.appendChild(wrap);
   });
 }
 function openWork(w) {
@@ -1217,20 +1469,37 @@ function openWork(w) {
     renderPosters(w.posters, '全部作品');
   } else {
     ovGallery.style.display = '';
-    posterFilters.style.display = 'none';
     posterGallery.style.display = 'none';
-    ovGallery.innerHTML = '';
-    for (let i = 1; i <= w.count; i++) {
-      const img = document.createElement('img');
-      img.src = 'assets/works/' + w.id + '/' + i + '.jpg';
-      img.alt = w.title + ' 图 ' + i; img.loading = 'lazy';
-      img.addEventListener('click', () => openLb(img.src, img.alt));
-      ovGallery.appendChild(img);
+    if (w.images) {
+      posterFilters.style.display = 'flex';
+      posterFilters.innerHTML = '';
+      const cats = ['全部作品'].concat([...new Set(w.images.map(x => x.cat))]);
+      cats.forEach(cat => {
+        const b = document.createElement('button');
+        b.className = 'poster-filter' + (cat === '全部作品' ? ' active' : '');
+        b.textContent = cat;
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.poster-filter').forEach(x => x.classList.toggle('active', x === b));
+          renderWorkGallery(w, cat);
+        });
+        posterFilters.appendChild(b);
+      });
+      renderWorkGallery(w, '全部作品');
+    } else {
+      posterFilters.style.display = 'none';
+      ovGallery.innerHTML = '';
+      for (let i = 1; i <= w.count; i++) {
+        const img = document.createElement('img');
+        img.src = 'assets/works/' + w.id + '/' + i + '.jpg';
+        img.alt = w.title + ' 图 ' + i; img.loading = 'lazy';
+        img.addEventListener('click', () => openLb(img.src, img.alt));
+        ovGallery.appendChild(img);
+      }
     }
   }
-  ovConceptImg.src = 'assets/works/' + w.id + '/1.jpg';
+  ovConceptImg.src = 'assets/works/' + w.id + '/' + (w.conceptImg || 1) + '.jpg';
   ovConceptImg.alt = w.title + ' 构思';
-  ovProcessImg.src = 'assets/works/' + w.id + '/2.jpg';
+  ovProcessImg.src = 'assets/works/' + w.id + '/' + (w.processImg || 2) + '.jpg';
   ovProcessImg.alt = w.title + ' 过程';
   workOverlay.classList.add('open'); workOverlay.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden'; workOverlay.scrollTop = 0;
@@ -1282,31 +1551,48 @@ function setDayNight(night) {
 }
 dayNightBtn.addEventListener('click', () => setDayNight(!isNight));
 
-// ============ 背景音乐（可爱卡通音效） ============
+// ============ 背景音乐（舒缓纯音乐） ============
 const musicBtn = document.getElementById('musicBtn');
 let audioCtx = null, musicOn = false, musicTimer = null;
 function initMusic() { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
 function startMusic() {
   if (!audioCtx) initMusic();
-  const notes = [523.25, 587.33, 659.25, 783.99, 880, 783.99, 659.25, 587.33];
+  // 舒缓旋律（C 大调五声音阶）+ 低音和弦
+  const melody = [523.25, 587.33, 659.25, 783.99, 880, 783.99, 659.25, 587.33];
+  const bass = [261.63, 261.63, 329.63, 329.63, 392.00, 392.00, 329.63, 261.63];
   let idx = 0;
   musicTimer = setInterval(() => {
+    const t = audioCtx.currentTime;
+    const i = idx % melody.length;
+    // 主旋律
     const o = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     o.type = 'sine';
-    o.frequency.value = notes[idx % notes.length];
-    g.gain.value = 0.07;
-    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+    o.frequency.value = melody[i];
+    g.gain.value = 0.05;
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
     o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + 0.5);
+    o.start(); o.stop(t + 0.9);
+    // 低音（每两个音符一个）
+    if (i % 2 === 0) {
+      const b = audioCtx.createOscillator();
+      const bg = audioCtx.createGain();
+      b.type = 'triangle';
+      b.frequency.value = bass[i];
+      bg.gain.value = 0.04;
+      bg.gain.exponentialRampToValueAtTime(0.001, t + 1.4);
+      b.connect(bg); bg.connect(audioCtx.destination);
+      b.start(); b.stop(t + 1.4);
+    }
     idx++;
-  }, 480);
+  }, 700);
 }
 function stopMusic() { clearInterval(musicTimer); musicTimer = null; }
 musicBtn.addEventListener('click', () => {
   musicOn = !musicOn;
   if (musicOn) startMusic(); else stopMusic();
-  musicBtn.textContent = musicOn ? '🔊' : '🔇';
+  const disc = musicBtn.querySelector('.disc');
+  if (disc) disc.classList.toggle('spinning', musicOn);
 });
 
 // ============ 动画循环 ============
@@ -1391,6 +1677,19 @@ function animate() {
   qiushui.position.y = Math.abs(Math.sin(t * 1.5 + 2)) * 0.06;
   qiushui.rotation.y = Math.sin(t * 0.9 + 1) * 0.3;
 
+  // 小猫小狗动画
+  if (cat) {
+    cat.userData.tail.rotation.y = Math.sin(t * 3) * 0.5;
+    cat.position.y = Math.abs(Math.sin(t * 1.2)) * 0.03;
+    cat.rotation.z = Math.sin(t * 1.5) * 0.04;
+  }
+  if (dog) {
+    dog.userData.tail.rotation.y = Math.sin(t * 6 + 0.5) * 0.7;
+    dog.position.y = Math.abs(Math.sin(t * 2)) * 0.05;
+    dog.position.x = 4.6 + Math.sin(t * 0.4) * 0.8;
+    dog.rotation.y = -0.5 + Math.sin(t * 0.4) * 0.3;
+  }
+
   // 树微摆
   sakura.rotation.z = Math.sin(t * 0.5) * 0.02;
   sakura2.rotation.z = Math.sin(t * 0.6 + 1) * 0.02;
@@ -1452,3 +1751,16 @@ addEventListener('resize', () => {
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
 });
+
+// ============ 进场动画 ============
+const introEl = document.getElementById('intro');
+const introEnter = document.getElementById('introEnter');
+let introDone = false;
+function enterSite() {
+  if (introDone) return;
+  introDone = true;
+  if (introEl) introEl.classList.add('leaving');
+  setTimeout(() => { if (introEl) introEl.remove(); }, 720);
+}
+if (introEnter) introEnter.addEventListener('click', e => { e.stopPropagation(); enterSite(); });
+if (introEl) introEl.addEventListener('click', enterSite);

@@ -34,29 +34,45 @@
 </head>
 <body>
 
+<!-- 进场动画 -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-bg"></div>
+  <div class="intro-inner">
+    <div class="intro-pets">
+      <span class="intro-pet intro-cat">🐱</span>
+      <span class="intro-pet intro-dog">🐶</span>
+    </div>
+    <p class="intro-hello">hi～</p>
+    <h1 class="intro-title">这里是 <em>秦明蕊</em> 的小屋 🏠</h1>
+    <p class="intro-sub">欢迎来到我的 3D 作品集</p>
+    <p class="intro-en">Welcome to my cozy studio</p>
+    <button class="intro-enter" id="introEnter">进 入 小 屋 →</button>
+  </div>
+</div>
+
 <!-- 3D 画布 -->
 <div id="island"></div>
 
 <!-- 标题 -->
 <div class="hi-greeting">hi 这里是秦明蕊 👋</div>
 <nav class="top-nav" aria-label="总导览">
-  <a href="#modalWorks" data-modal="modalWorks">作品集</a>
-  <a href="#modalAbout" data-modal="modalAbout">关于我</a>
-  <a href="#modalResume" data-modal="modalResume">简历</a>
-  <a href="#modalFootprint" data-modal="modalFootprint">足迹</a>
-  <a href="#modalChat" data-modal="modalChat">AI 分身</a>
-  <a href="#modalGame" data-modal="modalGame">小游戏</a>
-  <a href="#modalContact" data-modal="modalContact">联系</a>
+  <a href="#modalWorks" data-modal="modalWorks">作品集<small>Works</small></a>
+  <a href="#modalAbout" data-modal="modalAbout">关于我<small>About</small></a>
+  <a href="#modalResume" data-modal="modalResume">简历<small>Resume</small></a>
+  <a href="#modalFootprint" data-modal="modalFootprint">足迹<small>Footprint</small></a>
+  <a href="#modalChat" data-modal="modalChat">AI 分身<small>AI</small></a>
+  <a href="#modalGame" data-modal="modalGame">小游戏<small>Games</small></a>
+  <a href="#modalContact" data-modal="modalContact">联系<small>Contact</small></a>
 </nav>
 <div class="island-title">
   <p class="it-kicker">PRODUCT DESIGNER · COZY STUDIO</p>
-  <p class="it-sub">把我的作品集做成一个 3D 小房间 🏠</p>
+  <p class="it-sub">把我的作品集做成一个 3D 小房间 🏠<small>My portfolio in a cozy 3D room</small></p>
 </div>
 
 <!-- 操作提示 -->
 <div class="ui-controls">
   <button class="ui-btn" id="dayNightBtn" aria-label="切换白天黑夜" title="白天/黑夜">🌙</button>
-  <button class="ui-btn" id="musicBtn" aria-label="背景音乐" title="背景音乐">🔇</button>
+  <button class="ui-btn disc-btn" id="musicBtn" aria-label="背景音乐" title="背景音乐"><span class="disc"></span></button>
 </div>
 <div class="island-hint">拖动旋转 · 点击房间里的物品</div>
 
@@ -73,7 +89,7 @@
         <span class="modal-num">01</span>
         <div>
           <h2>关于我 <small>/ ABOUT</small></h2>
-          <p class="modal-lead">个人设计定位</p>
+          <p class="modal-lead">个人设计定位 <small>Personal Positioning</small></p>
         </div>
       </div>
       <div class="about-grid">
@@ -92,9 +108,9 @@
           <p>现于岭南大学攻读 MSc Arts and Technology for Business，预计 2027 年 7 月取得理学硕士学位。</p>
           <p class="about-philosophy">设计理念：让 <b>技术</b>、<b>艺术</b> 与 <b>文化</b> 融为一体——以数字技术承载传统工艺，以艺术表达植根文化脉络，让三者不再是割裂的标签，而是一个完整的创作整体。</p>
           <div class="concept-line">
-            <div class="concept-item"><span>◐</span><b>工艺保留</b><small>保留植物浸染、手工扎结核心技法</small></div>
-            <div class="concept-item"><span>◑</span><b>功能适配</b><small>让传统纹样融入当代生活场景</small></div>
-            <div class="concept-item"><span>◒</span><b>审美创新</b><small>简化纹样，打破刻板印象</small></div>
+            <div class="concept-item"><span>◐</span><b>工艺保留 <small>Craft</small></b><small>保留植物浸染、手工扎结核心技法</small></div>
+            <div class="concept-item"><span>◑</span><b>功能适配 <small>Function</small></b><small>让传统纹样融入当代生活场景</small></div>
+            <div class="concept-item"><span>◒</span><b>审美创新 <small>Aesthetic</small></b><small>简化纹样，打破刻板印象</small></div>
           </div>
         </div>
       </div>
@@ -112,7 +128,7 @@
         <span class="modal-num">02</span>
         <div>
           <h2>作品集 <small>/ SELECTED WORKS</small></h2>
-          <p class="modal-lead">四类作品 · 点击卡片进入详情</p>
+          <p class="modal-lead">四类作品 · 点击卡片进入详情 <small>Four works · Click to view</small></p>
         </div>
       </div>
       <div class="works-grid" id="worksGrid"></div>
@@ -131,7 +147,7 @@
         <span class="modal-num">03</span>
         <div>
           <h2>简历 <small>/ RESUME</small></h2>
-          <p class="modal-lead">教育 · 工作 · 技能 · 荣誉</p>
+          <p class="modal-lead">教育 · 工作 · 技能 · 荣誉 <small>Education · Work · Skills · Awards</small></p>
         </div>
       </div>
       <div class="resume-grid">
@@ -182,10 +198,12 @@
         <span class="modal-num">04</span>
         <div>
           <h2>联系我 <small>/ CONTACT</small></h2>
-          <p class="modal-lead">一起让传统变得日常</p>
+          <p class="modal-lead">一起让传统变得日常 <small>Make tradition part of daily life</small></p>
         </div>
       </div>
       <div class="contact-card">
+        <span class="contact-pet cat-pet">🐱</span>
+        <span class="contact-pet dog-pet">🐶</span>
         <p class="contact-kicker">LET'S CREATE SOMETHING MEANINGFUL</p>
         <h2>欢迎来做客 <em>联系我</em></h2>
         <p class="contact-desc">如果你对非遗工艺当代转译、产品设计或视觉传达感兴趣，欢迎联系我。</p>
@@ -207,7 +225,7 @@
     <div class="modal-body">
       <div class="modal-head">
         <span class="modal-num">05</span>
-        <div><h2>足迹 <small>/ FOOTPRINT</small></h2><p class="modal-lead">去过的地方 · 明信片切换</p></div>
+        <div><h2>足迹 <small>/ FOOTPRINT</small></h2><p class="modal-lead">去过的地方 · 明信片切换 <small>Places · Postcards</small></p></div>
       </div>
       <div class="postcards" id="postcards"></div>
       <div class="postcard-view">
@@ -226,7 +244,7 @@
     <div class="modal-body">
       <div class="modal-head">
         <span class="modal-num">06</span>
-        <div><h2>AI 分身 <small>/ CHAT</small></h2><p class="modal-lead">和「秋水」聊聊</p></div>
+        <div><h2>AI 分身 <small>/ CHAT</small></h2><p class="modal-lead">和「秋水」聊聊 <small>Chat with Qiushui</small></p></div>
       </div>
       <div class="chat-box" id="chatBox"></div>
       <div class="chat-asks" id="chatAsks"></div>
@@ -242,12 +260,12 @@
     <div class="modal-body">
       <div class="modal-head">
         <span class="modal-num">🎮</span>
-        <div><h2>小游戏 <small>/ GAMES</small></h2><p class="modal-lead">三个小游戏，看看你能玩多好</p></div>
+        <div><h2>小游戏 <small>/ GAMES</small></h2><p class="modal-lead">三个小游戏，看看你能玩多好 <small>Three mini games</small></p></div>
       </div>
       <div class="game-tabs" id="gameTabs">
-        <button class="game-tab active" data-game="bubble">🫧 戳泡泡</button>
-        <button class="game-tab" data-game="memory">🃏 记忆翻牌</button>
-        <button class="game-tab" data-game="catch">⭐ 接星星</button>
+        <button class="game-tab active" data-game="bubble">🫧 戳泡泡<small>Bubbles</small></button>
+        <button class="game-tab" data-game="memory">🃏 记忆翻牌<small>Memory</small></button>
+        <button class="game-tab" data-game="catch">⭐ 接星星<small>Catch</small></button>
       </div>
       <div class="game-bar"><span>得分 <b id="gameScore">0</b></span><button class="game-reset" id="gameReset">重新开始</button></div>
       <div class="game-area" id="gameArea"></div>
